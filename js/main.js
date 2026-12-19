@@ -93,8 +93,8 @@
   });
 
   /* Pestañas de la vista previa */
-  const tabs = D.querySelectorAll('[data-tab]');
-  const panes = D.querySelectorAll('[data-pane]');
+  const tabs = D.querySelectorAll('#showcase-mock [data-tab]');
+  const panes = D.querySelectorAll('#showcase-mock [data-pane]');
   const order = ['instances', 'mods', 'account'];
   let current = 'instances';
   let auto = null;

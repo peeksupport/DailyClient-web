@@ -26,12 +26,12 @@ assets/               Logos e iconos
 - **Textos fijos de la interfaz** (menú, botones, pie): `js/i18n.js`.
 - **Enlace de descarga**: `site.downloadUrl`. Mientras sea `#`, el botón avisa que aún no está disponible.
 - **Discord / X**: `site.discord` y `site.twitter`. Si valen `#`, los enlaces se ocultan.
-- **Capturas**: agrega imágenes en `gallery` (o desde el panel). La sección "Capturas" y su enlace del menú aparecen solos cuando hay al menos una.
-- La vista previa del launcher en el inicio (Instancias / Mods / Cuenta) es una **maqueta HTML ilustrativa**, no una captura real. Está en `index.html`, dentro de `.showcase`.
+- **Capturas**: la vista previa del inicio se arma con `gallery`: una pestaña por captura (el título es el nombre de la pestaña), en el orden de la lista. Se editan desde el panel (pestaña Galería): subir, cambiar, reordenar y eliminar. Las imágenes subidas se comprimen solas y van dentro de `content.json`; también puedes poner archivos en `assets/screenshots/` y usar la ruta.
+- Si `gallery` está vacía, el inicio muestra una maqueta HTML ilustrativa (en `index.html`, dentro de `#showcase-mock`).
 
 ## Panel de administración
 
-URL: `/admin/`. Contraseña inicial: `DailyAdmin2026!` (cámbiala antes de publicar).
+URL: `/admin/`. Contraseña inicial: `DailyAdmin2026!` (ya no aparece en la pantalla de login; cámbiala desde la pestaña Seguridad).
 
 1. Edita el contenido y pulsa **Exportar JSON**: descarga `content.json` y `content-fallback.js`.
 2. Reemplaza `data/content.json` y `js/content-fallback.js` en el repositorio.

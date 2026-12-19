@@ -52,16 +52,7 @@
       '<article class="essential reveal"><div class="big">' + esc(t(p.value, l)) + '</div>' +
       '<h3>' + esc(t(p.title, l)) + '</h3><p>' + esc(t(p.description, l)) + '</p></article>').join(''));
 
-    /* Capturas: la sección solo aparece si hay imágenes */
-    const shots = (data.gallery || []).filter(g => g && g.src);
-    const gs = D.getElementById('capturas');
-    if (gs) gs.hidden = !shots.length;
-    D.querySelectorAll('[data-nav="capturas"]').forEach(a => { a.hidden = !shots.length; });
-    set('gallery-grid', shots.map((g, i) =>
-      '<figure class="shot reveal" data-i="' + i + '" role="button" tabindex="0">' +
-      '<img src="' + esc(g.src) + '" alt="' + esc(g.alt || g.caption || '') + '" loading="lazy" />' +
-      (g.caption ? '<figcaption>' + esc(g.caption) + '</figcaption>' : '') + '</figure>').join(''));
-    if (shots.length) bindLightbox(shots);
+    buildShowcase((data.gallery || []).filter(g => g && g.src), l);
 
     const fmt = s => { try { return new Intl.DateTimeFormat(l, { dateStyle: 'long' }).format(new Date(s + 'T12:00:00')); } catch (e) { return s; } };
     set('changelog-list', (data.changelog || []).map(e => {
@@ -124,21 +115,54 @@
     observe();
   }
 
-  let lbBound = false;
-  function bindLightbox(items) {
-    const lb = D.getElementById('lightbox'), img = D.getElementById('lightbox-img'), cap = D.getElementById('lightbox-caption');
-    const open = i => { const g = items[i]; if (!g) return; img.src = g.src; img.alt = g.alt || g.caption || ''; cap.textContent = g.caption || ''; lb.hidden = false; D.body.style.overflow = 'hidden'; };
-    const hide = () => { lb.hidden = true; img.src = ''; D.body.style.overflow = ''; };
-    D.querySelectorAll('.shot').forEach(el => {
-      el.addEventListener('click', () => open(+el.dataset.i));
-      el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(+el.dataset.i); } });
-    });
-    if (!lbBound) {
-      lbBound = true;
-      D.getElementById('lightbox-close').addEventListener('click', hide);
-      lb.addEventListener('click', e => { if (e.target === lb) hide(); });
-      D.addEventListener('keydown', e => { if (e.key === 'Escape' && !lb.hidden) hide(); });
+  /* Vista previa del launcher: pestañas con las capturas de la galería (si no hay, queda la maqueta) */
+  let shotIdx = 0, shotTimer = null, shotItems = [], shotBound = false;
+  function showShot(i) {
+    shotIdx = i;
+    D.querySelectorAll('#shot-tabs .tab').forEach((b, k) => { b.classList.toggle('active', k === i); b.setAttribute('aria-selected', String(k === i)); });
+    D.querySelectorAll('#shot-frame img').forEach((im, k) => im.classList.toggle('active', k === i));
+  }
+  function buildShowcase(items, l) {
+    const mock = D.getElementById('showcase-mock'), real = D.getElementById('showcase-real');
+    clearInterval(shotTimer); shotTimer = null;
+    shotItems = items;
+    if (mock) mock.hidden = !!items.length;
+    if (real) real.hidden = !items.length;
+    if (!items.length || !real) return;
+    if (shotIdx >= items.length) shotIdx = 0;
+    D.getElementById('shot-tabs').innerHTML = items.map((g, i) =>
+      '<button class="tab' + (i === shotIdx ? ' active' : '') + '" role="tab" type="button" data-shot="' + i + '">' + esc(t(g.caption, l) || ('#' + (i + 1))) + '</button>').join('');
+    D.getElementById('shot-frame').innerHTML = items.map((g, i) =>
+      '<img class="' + (i === shotIdx ? 'active' : '') + '" src="' + esc(g.src) + '" alt="' + esc(t(g.alt, l) || t(g.caption, l)) + '"' + (i ? ' loading="lazy"' : '') + ' />').join('');
+    if (!shotBound) {
+      shotBound = true;
+      D.getElementById('shot-tabs').addEventListener('click', e => {
+        const b = e.target.closest('[data-shot]'); if (!b) return;
+        clearInterval(shotTimer); shotTimer = null; showShot(+b.dataset.shot);
+      });
+      D.getElementById('shot-frame').addEventListener('click', () => openLightbox(shotIdx));
+      const stop = () => { clearInterval(shotTimer); shotTimer = null; };
+      real.addEventListener('pointerenter', stop); real.addEventListener('focusin', stop);
+      D.getElementById('lightbox-close').addEventListener('click', hideLightbox);
+      D.getElementById('lightbox').addEventListener('click', e => { if (e.target.id === 'lightbox') hideLightbox(); });
+      D.addEventListener('keydown', e => { if (e.key === 'Escape') hideLightbox(); });
     }
+    if (items.length > 1 && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      shotTimer = setInterval(() => showShot((shotIdx + 1) % shotItems.length), 5500);
+    }
+  }
+  function openLightbox(i) {
+    const g = shotItems[i]; if (!g) return;
+    const l = lang();
+    D.getElementById('lightbox-img').src = g.src;
+    D.getElementById('lightbox-img').alt = t(g.alt, l) || t(g.caption, l);
+    D.getElementById('lightbox-caption').textContent = t(g.caption, l);
+    D.getElementById('lightbox').hidden = false;
+    D.body.style.overflow = 'hidden';
+  }
+  function hideLightbox() {
+    const lb = D.getElementById('lightbox'); if (!lb || lb.hidden) return;
+    lb.hidden = true; D.getElementById('lightbox-img').src = ''; D.body.style.overflow = '';
   }
 
   window.DC = {

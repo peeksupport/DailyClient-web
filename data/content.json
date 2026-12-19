@@ -17,8 +17,8 @@
       "en": "Get into Minecraft without the detour."
     },
     "description": {
-      "es": "Daily Client es un launcher para Windows. Inicias sesión con tu cuenta de Microsoft, creas una instancia con la versión que quieras y juegas. Los mods se instalan desde Modrinth y CurseForge sin salir de la app.",
-      "en": "Daily Client is a launcher for Windows. Sign in with your Microsoft account, create an instance with the version you want, and play. Mods install from Modrinth and CurseForge without leaving the app."
+      "es": "Daily Client es un launcher para Windows. Inicias sesión con tu cuenta de Microsoft, creas una instancia con la versión que quieras y juegas. Mods, modpacks, paquetes de recursos y shaders se instalan desde Modrinth y CurseForge sin salir de la app.",
+      "en": "Daily Client is a launcher for Windows. Sign in with your Microsoft account, create an instance with the version you want, and play. Mods, modpacks, resource packs and shaders install from Modrinth and CurseForge without leaving the app."
     }
   },
   "features": [
@@ -62,8 +62,8 @@
         "en": "Mods from Modrinth and CurseForge"
       },
       "description": {
-        "es": "Busca, instala y actualiza mods desde el launcher, sin abrir el navegador ni mover archivos a mano.",
-        "en": "Search, install and update mods from the launcher, with no browser tabs and no moving files around."
+        "es": "Busca e instala mods, modpacks, paquetes de recursos y shaders desde el launcher, sin abrir el navegador ni mover archivos a mano.",
+        "en": "Search and install mods, modpacks, resource packs and shaders from the launcher, with no browser tabs and no moving files around."
       }
     },
     {
@@ -240,17 +240,42 @@
     "es": [
       "Inicio de sesión con Microsoft",
       "Instancias con Fabric",
-      "Mods de Modrinth y CurseForge",
+      "Mods, modpacks y shaders de Modrinth y CurseForge",
       "Actualizaciones automáticas",
       "Gratis"
     ],
     "en": [
       "Microsoft sign-in",
       "Fabric instances",
-      "Mods from Modrinth and CurseForge",
+      "Mods, modpacks and shaders from Modrinth and CurseForge",
       "Automatic updates",
       "Free"
     ]
   },
-  "gallery": []
+  "gallery": [
+    {
+      "id": "g0",
+      "src": "assets/screenshots/inicio.webp",
+      "caption": {
+        "es": "Inicio",
+        "en": "Home"
+      },
+      "alt": {
+        "es": "Pantalla de inicio de Daily Client con la instancia TEST en 1.21.1 Fabric",
+        "en": "Daily Client home screen with the TEST instance on 1.21.1 Fabric"
+      }
+    },
+    {
+      "id": "g1",
+      "src": "assets/screenshots/buscar.webp",
+      "caption": {
+        "es": "Buscar",
+        "en": "Search"
+      },
+      "alt": {
+        "es": "Buscador de mods de Daily Client con resultados de Modrinth",
+        "en": "Daily Client mod search with Modrinth results"
+      }
+    }
+  ]
 }

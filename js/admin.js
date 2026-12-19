@@ -309,6 +309,12 @@
   }
 
 
+  function capOf(g, l) {
+    const c = g && g.caption;
+    if (c && typeof c === 'object') return c[l] || '';
+    return l === 'es' ? (c || '') : (c || '');
+  }
+
   function renderGallery() {
     const el = document.getElementById('gallery-editor');
     if (!el) return;
@@ -317,24 +323,77 @@
     el.innerHTML = list.map((g, i) =>
       '<div class="editor-card">' +
         '<div class="editor-card-header"><span>Captura ' + (i + 1) + '</span>' +
-        '<button type="button" class="btn-danger" data-remove-gallery="' + i + '">Eliminar</button></div>' +
-        (g.src ? '<img class="gallery-thumb" src="' + escapeAttr(g.src) + '" alt="" />' : '') +
+        '<div class="gallery-card-actions">' +
+          '<button type="button" class="btn btn-ghost" data-move-gallery="' + i + '" data-dir="-1"' + (i === 0 ? ' disabled' : '') + '>↑ Subir</button>' +
+          '<button type="button" class="btn btn-ghost" data-move-gallery="' + i + '" data-dir="1"' + (i === list.length - 1 ? ' disabled' : '') + '>↓ Bajar</button>' +
+          '<label class="btn btn-ghost upload-label">Cambiar imagen<input type="file" accept="image/png,image/jpeg,image/webp" data-replace-gallery="' + i + '" hidden /></label>' +
+          '<button type="button" class="btn-danger" data-remove-gallery="' + i + '">Eliminar</button>' +
+        '</div></div>' +
+        (g.src ? '<img class="gallery-thumb" src="' + escapeAttr(/^(data:|https?:|\/)/.test(g.src) ? g.src : '../' + g.src) + '" alt="" />' : '') +
         '<div class="form-grid">' +
-          field('URL o ruta (assets/screenshots/...)', 'g-src-' + i, g.src || '', 'text') +
-          field('Caption', 'g-cap-' + i, g.caption || '') +
-          field('Alt', 'g-alt-' + i, g.alt || '') +
-        '</div></div>'
+          field('Título (ES)', 'g-cap-es-' + i, capOf(g, 'es')) +
+          field('Título (EN)', 'g-cap-en-' + i, capOf(g, 'en')) +
+          field('Ruta o URL de la imagen', 'g-src-' + i, (g.src || '').indexOf('data:') === 0 ? '' : (g.src || ''), 'text') +
+        '</div>' +
+        ((g.src || '').indexOf('data:') === 0 ? '<p class="muted">Imagen subida desde el panel (incluida en el JSON). Pega una ruta arriba solo si quieres reemplazarla.</p>' : '') +
+      '</div>'
     ).join('');
   }
 
   function collectGallery() {
     const list = content.gallery || [];
-    content.gallery = list.map((_, i) => ({
-      id: 'g' + i,
-      src: (document.getElementById('g-src-' + i) || {}).value || '',
-      caption: (document.getElementById('g-cap-' + i) || {}).value || '',
-      alt: (document.getElementById('g-alt-' + i) || {}).value || ''
-    })).filter(g => g.src);
+    content.gallery = list.map((g, i) => {
+      const es = (document.getElementById('g-cap-es-' + i) || {}).value;
+      const en = (document.getElementById('g-cap-en-' + i) || {}).value;
+      const typed = ((document.getElementById('g-src-' + i) || {}).value || '').trim();
+      const cap = { es: es != null ? es : capOf(g, 'es'), en: en != null ? en : capOf(g, 'en') };
+      return { id: 'g' + i, src: typed || g.src || '', caption: cap, alt: cap };
+    }).filter(g => g.src);
+  }
+
+  function compressImage(file) {
+    return readFileAsDataURL(file).then(dataUrl => new Promise((resolve, reject) => {
+      const img = new Image();
+      img.onload = () => {
+        const sc = Math.min(1, 1600 / img.width);
+        const c = document.createElement('canvas');
+        c.width = Math.round(img.width * sc);
+        c.height = Math.round(img.height * sc);
+        c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+        let out = c.toDataURL('image/webp', 0.86);
+        if (out.indexOf('data:image/webp') !== 0) out = c.toDataURL('image/jpeg', 0.88);
+        resolve(out);
+      };
+      img.onerror = reject;
+      img.src = dataUrl;
+    }));
+  }
+
+  function bindGalleryExtras() {
+    const el = document.getElementById('gallery-editor');
+    if (!el || el.dataset.bound) return;
+    el.dataset.bound = '1';
+    el.addEventListener('click', e => {
+      const m = e.target.closest('[data-move-gallery]');
+      if (!m) return;
+      collectGallery();
+      const i = +m.dataset.moveGallery, j = i + +m.dataset.dir;
+      if (j < 0 || j >= content.gallery.length) return;
+      const tmp = content.gallery[i]; content.gallery[i] = content.gallery[j]; content.gallery[j] = tmp;
+      renderGallery();
+    });
+    el.addEventListener('change', async e => {
+      const inp = e.target.closest('[data-replace-gallery]');
+      if (!inp || !inp.files || !inp.files[0]) return;
+      const i = +inp.dataset.replaceGallery;
+      try {
+        const out = await compressImage(inp.files[0]);
+        collectGallery();
+        if (content.gallery[i]) content.gallery[i].src = out;
+        renderGallery();
+        showToast('Imagen reemplazada', 'success');
+      } catch (err) { showToast('No se pudo leer la imagen', 'error'); }
+    });
   }
 
   function renderActiveTab() {
@@ -437,7 +496,7 @@
       addUrl.addEventListener('click', () => {
         collectGallery();
         if (!content.gallery) content.gallery = [];
-        content.gallery.push({ id: 'g' + Date.now(), src: '', caption: '', alt: '' });
+        content.gallery.push({ id: 'g' + Date.now(), src: '', caption: { es: '', en: '' }, alt: { es: '', en: '' } });
         renderGallery();
       });
     }
@@ -449,17 +508,10 @@
         collectGallery();
         if (!content.gallery) content.gallery = [];
         for (const file of files) {
-          if (file.size > 1.5 * 1024 * 1024) {
-            showToast(file.name + ' es muy pesada (>1.5MB). Comprimila o usá ruta relativa.', 'error');
-            continue;
-          }
-          const dataUrl = await readFileAsDataURL(file);
-          content.gallery.push({
-            id: 'g' + Date.now() + Math.random().toString(16).slice(2),
-            src: dataUrl,
-            caption: file.name.replace(/\.[^.]+$/, ''),
-            alt: file.name
-          });
+          let src;
+          try { src = await compressImage(file); } catch (err) { showToast(file.name + ': no se pudo leer', 'error'); continue; }
+          const base = file.name.replace(/\.[^.]+$/, '');
+          content.gallery.push({ id: 'g' + Date.now() + Math.random().toString(16).slice(2), src: src, caption: { es: base, en: base }, alt: { es: base, en: base } });
         }
         renderGallery();
         upload.value = '';
@@ -546,6 +598,7 @@
     content = await loadContentFile();
     setupTabs();
     bindEditorEvents();
+    bindGalleryExtras();
     renderSite();
 
     document.getElementById('export-btn').addEventListener('click', exportJson);

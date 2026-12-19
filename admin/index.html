@@ -27,7 +27,6 @@
         <p id="login-error" class="error" hidden>Contraseña incorrecta. Intentos restantes: <span id="attempts-left">5</span></p>
         <button type="submit" class="btn btn-primary" id="login-btn">Entrar</button>
       </form>
-      <p class="login-hint">Por defecto: <code>DailyAdmin2026!</code> — cambiala en el panel.</p>
     </div>
   </div>
 
@@ -127,7 +126,7 @@
 
       <!-- TAB: GALLERY -->
       <section class="tab-panel" id="tab-gallery">
-        <p class="muted">Subí capturas del launcher. Se guardan en el JSON (base64) o podés pegar una URL / ruta relativa tipo <code>assets/screenshots/1.png</code>.</p>
+        <p class="muted">Estas capturas se muestran en el inicio de la web, en pestañas (el título de cada captura es el nombre de la pestaña) y en este orden. Subí una imagen (se comprime sola) o pegá una ruta como <code>assets/screenshots/inicio.webp</code>.</p>
         <div id="gallery-editor" class="list-editor"></div>
         <div class="gallery-actions">
           <button type="button" class="btn btn-ghost" id="add-gallery-url">+ Agregar por URL / ruta</button>
@@ -136,7 +135,7 @@
             <input type="file" id="gallery-upload" accept="image/png,image/jpeg,image/webp,image/gif" multiple hidden />
           </label>
         </div>
-        <p class="muted mt">Tip: si el JSON se hace muy pesado, subí las imágenes a <code>assets/screenshots/</code> en el repo y usá la ruta relativa.</p>
+        <p class="muted mt">Las imágenes subidas desde aquí viajan dentro de <code>content.json</code>. Si prefieres archivos sueltos, ponlos en <code>assets/screenshots/</code> y usa la ruta.</p>
       </section>
 
       <!-- TAB: CHANGELOG -->

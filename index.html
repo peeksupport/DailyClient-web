@@ -22,7 +22,6 @@
       <a href="index.html" class="logo"><img src="assets/icon-64.png" alt="" class="logo-img" width="28" height="28" /><span>Daily Client</span></a>
       <nav class="nav-links" id="nav-links">
         <a href="#funciones" data-i18n="nav_features">Funciones</a>
-        <a href="#capturas" data-nav="capturas" data-i18n="nav_gallery" hidden>Capturas</a>
         <a href="#cambios" data-i18n="nav_changelog">Cambios</a>
         <a href="#faq" data-i18n="nav_faq">Preguntas</a>
       </nav>
@@ -56,6 +55,7 @@
         <p class="hero-meta mono reveal" id="hero-meta"></p>
 
         <div class="showcase reveal" id="showcase">
+          <div id="showcase-mock">
           <div class="tabs" role="tablist">
             <button class="tab active" role="tab" type="button" data-tab="instances" data-i18n="tab_instances">Instancias</button>
             <button class="tab" role="tab" type="button" data-tab="mods" data-i18n="tab_mods">Mods</button>
@@ -96,6 +96,11 @@
               </div>
             </div>
           </div>
+          </div>
+          <div id="showcase-real" hidden>
+            <div class="tabs" id="shot-tabs" role="tablist"></div>
+            <div class="shot-frame" id="shot-frame"></div>
+          </div>
         </div>
       </div>
     </section>
@@ -114,12 +119,6 @@
       </div>
     </section>
 
-    <section class="section" id="capturas" hidden>
-      <div class="container">
-        <div class="section-head reveal"><h2 data-i18n="gallery_title">Así se ve</h2><p data-i18n="gallery_sub">Capturas del launcher.</p></div>
-        <div class="gallery" id="gallery-grid"></div>
-      </div>
-    </section>
 
     <section class="section" id="cambios">
       <div class="container">
