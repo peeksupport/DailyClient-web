@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="referrer" content="no-referrer" />
+  <meta http-equiv="X-Content-Type-Options" content="nosniff" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'none';" />
+  <title>Admin — Daily Client</title>
+  <link rel="icon" type="image/png" href="../assets/logo-white.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/admin.css" />
+</head>
+<body>
+  <!-- LOGIN -->
+  <div id="login-screen" class="login-screen">
+    <div class="login-card">
+      <img src="../assets/logo-white.png" alt="" class="login-logo" width="48" height="48" />
+      <h1>Daily Client Admin</h1>
+      <p class="login-sub">Panel de administración</p>
+      <form id="login-form" autocomplete="off">
+        <label for="password">Contraseña</label>
+        <input type="password" id="password" name="password" required minlength="6" autocomplete="current-password" />
+        <p id="login-error" class="error" hidden>Contraseña incorrecta. Intentos restantes: <span id="attempts-left">5</span></p>
+        <button type="submit" class="btn btn-primary" id="login-btn">Entrar</button>
+      </form>
+      <p class="login-hint">Por defecto: <code>DailyAdmin2026!</code> — cambiala en el panel.</p>
+    </div>
+  </div>
+
+  <!-- ADMIN APP -->
+  <div id="admin-app" class="admin-app" hidden>
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <img src="../assets/logo-white.png" alt="" width="28" height="28" />
+        <span>Daily Admin</span>
+      </div>
+      <nav class="sidebar-nav">
+        <button type="button" class="nav-item active" data-tab="site">Sitio</button>
+        <button type="button" class="nav-item" data-tab="partners">Partners</button>
+        <button type="button" class="nav-item" data-tab="changelog">Changelog</button>
+        <button type="button" class="nav-item" data-tab="faq">FAQ</button>
+        <button type="button" class="nav-item" data-tab="features">Features</button>
+        <button type="button" class="nav-item" data-tab="security">Seguridad</button>
+      </nav>
+      <div class="sidebar-footer">
+        <a href="../index.html" target="_blank" rel="noopener">Ver web →</a>
+        <button type="button" id="logout-btn" class="btn-text">Cerrar sesión</button>
+      </div>
+    </aside>
+
+    <main class="admin-main">
+      <header class="admin-header">
+        <h2 id="tab-title">Sitio</h2>
+        <div class="header-actions">
+          <button type="button" id="import-btn" class="btn btn-ghost">Importar JSON</button>
+          <button type="button" id="export-btn" class="btn btn-ghost">Exportar JSON</button>
+          <button type="button" id="save-btn" class="btn btn-primary">Guardar cambios</button>
+        </div>
+      </header>
+
+      <div id="toast" class="toast" hidden></div>
+
+      <!-- TAB: SITE -->
+      <section class="tab-panel active" id="tab-site">
+        <div class="form-grid">
+          <div class="field">
+            <label for="site-name">Nombre</label>
+            <input type="text" id="site-name" />
+          </div>
+          <div class="field">
+            <label for="site-studio">Estudio</label>
+            <input type="text" id="site-studio" />
+          </div>
+          <div class="field full">
+            <label for="site-tagline">Tagline</label>
+            <input type="text" id="site-tagline" />
+          </div>
+          <div class="field full">
+            <label for="site-description">Descripción hero</label>
+            <textarea id="site-description" rows="3"></textarea>
+          </div>
+          <div class="field">
+            <label for="site-version">Versión</label>
+            <input type="text" id="site-version" />
+          </div>
+          <div class="field">
+            <label for="site-platform">Plataforma descarga</label>
+            <input type="text" id="site-platform" />
+          </div>
+          <div class="field">
+            <label for="site-size">Tamaño descarga</label>
+            <input type="text" id="site-size" />
+          </div>
+          <div class="field full">
+            <label for="site-download">URL de descarga</label>
+            <input type="url" id="site-download" placeholder="https://..." />
+          </div>
+          <div class="field">
+            <label for="site-email">Email partners</label>
+            <input type="email" id="site-email" />
+          </div>
+          <div class="field">
+            <label for="site-discord">Discord URL</label>
+            <input type="url" id="site-discord" />
+          </div>
+          <div class="field">
+            <label for="site-twitter">Twitter / X URL</label>
+            <input type="url" id="site-twitter" />
+          </div>
+        </div>
+        <h3 class="subheading">Stats del hero</h3>
+        <div id="stats-editor" class="list-editor"></div>
+        <button type="button" class="btn btn-ghost" id="add-stat">+ Agregar stat</button>
+      </section>
+
+      <!-- TAB: PARTNERS -->
+      <section class="tab-panel" id="tab-partners">
+        <div id="partners-editor" class="list-editor"></div>
+        <button type="button" class="btn btn-ghost" id="add-partner">+ Agregar partner</button>
+      </section>
+
+      <!-- TAB: CHANGELOG -->
+      <section class="tab-panel" id="tab-changelog">
+        <div id="changelog-editor" class="list-editor"></div>
+        <button type="button" class="btn btn-ghost" id="add-changelog">+ Nueva versión</button>
+      </section>
+
+      <!-- TAB: FAQ -->
+      <section class="tab-panel" id="tab-faq">
+        <div id="faq-editor" class="list-editor"></div>
+        <button type="button" class="btn btn-ghost" id="add-faq">+ Agregar pregunta</button>
+      </section>
+
+      <!-- TAB: FEATURES -->
+      <section class="tab-panel" id="tab-features">
+        <div id="features-editor" class="list-editor"></div>
+        <button type="button" class="btn btn-ghost" id="add-feature">+ Agregar feature</button>
+        <h3 class="subheading">Checklist de descarga</h3>
+        <div id="checklist-editor" class="list-editor"></div>
+        <button type="button" class="btn btn-ghost" id="add-check">+ Agregar item</button>
+      </section>
+
+      <!-- TAB: SECURITY -->
+      <section class="tab-panel" id="tab-security">
+        <div class="security-card">
+          <h3>Cambiar contraseña del admin</h3>
+          <p class="muted">La nueva contraseña se guarda de forma hasheada en este navegador (localStorage). Para producción real usá un backend.</p>
+          <div class="form-grid">
+            <div class="field">
+              <label for="new-pass">Nueva contraseña</label>
+              <input type="password" id="new-pass" minlength="8" autocomplete="new-password" />
+            </div>
+            <div class="field">
+              <label for="new-pass2">Confirmar</label>
+              <input type="password" id="new-pass2" minlength="8" autocomplete="new-password" />
+            </div>
+          </div>
+          <button type="button" class="btn btn-primary" id="change-pass-btn">Actualizar contraseña</button>
+        </div>
+        <div class="security-card">
+          <h3>Flujo de publicación</h3>
+          <ol class="steps">
+            <li>Editá el contenido en este panel.</li>
+            <li>Pulsá <strong>Exportar JSON</strong>.</li>
+            <li>Reemplazá <code>data/content.json</code> en el repo con el archivo descargado.</li>
+            <li>Hacé commit y push → Render / GitHub Pages actualiza la web.</li>
+          </ol>
+          <p class="muted">Este panel no escribe en el servidor (hosting estático). El export es el método seguro y versionado.</p>
+        </div>
+        <div class="security-card">
+          <h3>Medidas activas</h3>
+          <ul class="security-list">
+            <li>CSP (Content-Security-Policy) en páginas públicas</li>
+            <li>X-Content-Type-Options: nosniff</li>
+            <li>frame-ancestors 'none' (anti-clickjacking)</li>
+            <li>Escape de HTML al renderizar contenido dinámico</li>
+            <li>Admin con rate-limit de intentos de login</li>
+            <li>Sesión con timeout (2 horas)</li>
+            <li>Admin marcado noindex / nofollow</li>
+          </ul>
+        </div>
+      </section>
+
+      <input type="file" id="import-file" accept="application/json,.json" hidden />
+    </main>
+  </div>
+
+  <script src="../js/admin.js"></script>
+</body>
+</html>

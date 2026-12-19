@@ -1,0 +1,160 @@
+{
+  "site": {
+    "name": "Daily Client",
+    "tagline": "El launcher que Minecraft merecía",
+    "description": "Rápido, limpio y pensado para jugadores que quieren rendimiento real sin complicaciones. Soporte nativo para Fabric, mods y cuentas premium.",
+    "studio": "Daily Studios",
+    "version": "1.0.0",
+    "downloadUrl": "#",
+    "downloadSize": "~45 MB",
+    "downloadPlatform": "Windows",
+    "emailPartners": "partners@dailystudios.dev",
+    "discord": "#",
+    "twitter": "#",
+    "stats": [
+      { "value": "26.2", "label": "Fabric listo" },
+      { "value": "+40%", "label": "Más FPS" },
+      { "value": "0", "label": "Bloat" }
+    ]
+  },
+  "features": [
+    {
+      "icon": "zap",
+      "title": "Rendimiento real",
+      "description": "Optimizaciones nativas y gestión inteligente de memoria. Más FPS sin tocar un solo setting."
+    },
+    {
+      "icon": "grid",
+      "title": "Instancias limpias",
+      "description": "Creá y gestioná múltiples perfiles de forma simple. Fabric, Forge o Vanilla en un clic."
+    },
+    {
+      "icon": "shield",
+      "title": "Cuenta Premium",
+      "description": "Inicio de sesión oficial con Microsoft. Seguro, confiable y listo para servidores premium."
+    },
+    {
+      "icon": "box",
+      "title": "Mods sin dolor",
+      "description": "Instalá y actualizá mods fácilmente. Compatible con Modrinth y CurseForge."
+    },
+    {
+      "icon": "settings",
+      "title": "Personalizable",
+      "description": "Temas, layouts y configuraciones a tu gusto. El launcher se adapta a vos, no al revés."
+    },
+    {
+      "icon": "edit",
+      "title": "Actualizaciones suaves",
+      "description": "Sistema de actualizaciones en segundo plano. Siempre tenés la última versión sin interrumpir tu juego."
+    }
+  ],
+  "performance": [
+    {
+      "value": "+40%",
+      "title": "Más FPS promedio",
+      "description": "Gracias a un mejor manejo de memoria y carga diferida de recursos."
+    },
+    {
+      "value": "<2s",
+      "title": "Tiempo de inicio",
+      "description": "Desde que abrís el launcher hasta que ves tus instancias."
+    },
+    {
+      "value": "0",
+      "title": "Procesos innecesarios",
+      "description": "Sin trackers, sin telemetría invasiva, sin basura en segundo plano."
+    }
+  ],
+  "partners": [
+    {
+      "id": "ds",
+      "name": "Daily Studios",
+      "description": "Desarrollo principal del launcher",
+      "logoText": "DS",
+      "url": "#"
+    },
+    {
+      "id": "soon",
+      "name": "Próximamente",
+      "description": "Estamos buscando partners",
+      "logoText": "MC",
+      "url": "#"
+    },
+    {
+      "id": "join",
+      "name": "¿Querés ser partner?",
+      "description": "Contactanos y hablemos",
+      "logoText": "+",
+      "url": "mailto:partners@dailystudios.dev"
+    }
+  ],
+  "changelog": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-18",
+      "title": "Lanzamiento inicial",
+      "tags": ["major"],
+      "changes": [
+        "Lanzamiento oficial de Daily Client",
+        "Soporte para Fabric 26.2",
+        "Inicio de sesión con cuenta Microsoft / Premium",
+        "Gestor de instancias y mods",
+        "Actualizaciones automáticas en segundo plano"
+      ]
+    },
+    {
+      "version": "0.9.2",
+      "date": "2026-12-01",
+      "title": "Beta pública",
+      "tags": ["beta"],
+      "changes": [
+        "Corrección de crashes al abrir mods pesados",
+        "Mejoras de rendimiento en el arranque",
+        "UI rediseñada para dark mode"
+      ]
+    },
+    {
+      "version": "0.9.0",
+      "date": "2026-11-15",
+      "title": "Primera beta cerrada",
+      "tags": ["beta"],
+      "changes": [
+        "Versión interna para testers",
+        "Soporte experimental Fabric"
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "¿Daily Client es gratis?",
+      "answer": "Sí. Daily Client es 100% gratuito. No hay versiones premium del launcher ni pagos ocultos."
+    },
+    {
+      "question": "¿Puedo iniciar sesión con mi cuenta de Minecraft Premium?",
+      "answer": "Sí. Usamos el flujo oficial de Microsoft. Tu cuenta se autentica de forma segura y no almacenamos tu contraseña."
+    },
+    {
+      "question": "¿Qué versiones de Minecraft soporta?",
+      "answer": "Soportamos Fabric (incluyendo 26.2), y estamos trabajando en más loaders. Podés crear instancias de distintas versiones desde el launcher."
+    },
+    {
+      "question": "¿Está afiliado a Mojang o Microsoft?",
+      "answer": "No. Daily Client es un proyecto independiente de Daily Studios. No estamos afiliados a Mojang Studios ni a Microsoft."
+    },
+    {
+      "question": "¿Cómo reporto un bug?",
+      "answer": "Podés escribirnos por Discord o al correo de contacto. Incluí versión del launcher, sistema operativo y pasos para reproducir el problema."
+    },
+    {
+      "question": "¿Hay versión para macOS o Linux?",
+      "answer": "Actualmente la descarga estable es para Windows. macOS y Linux están en roadmap y llegarán en próximas actualizaciones."
+    }
+  ],
+  "downloadChecklist": [
+    "Soporte oficial Microsoft Account",
+    "Fabric 26.2 listo para usar",
+    "Actualizaciones automáticas",
+    "100% gratuito"
+  ]
+}
