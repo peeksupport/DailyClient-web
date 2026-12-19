@@ -2,120 +2,84 @@
 <html lang="es" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Términos y condiciones y política de privacidad de Daily Client." />
-  <meta name="theme-color" content="#0a0e17" />
-  <meta name="referrer" content="strict-origin-when-cross-origin" />
-  <meta http-equiv="X-Content-Type-Options" content="nosniff" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'none';" />
-  <title>Términos y Privacidad — Daily Client</title>
-  <link rel="icon" type="image/png" href="assets/favicon.ico" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self'; base-uri 'self'; form-action 'self'" />
+  <title>Términos y privacidad — Daily Client</title>
+  <meta name="description" content="Términos de uso y política de privacidad de Daily Client." />
+  <meta name="theme-color" content="#08090b" />
+  <link rel="icon" href="assets/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" href="assets/icon-192.png" />
+  <link rel="apple-touch-icon" href="assets/icon-180.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/styles.css" />
-  <script>
-    (function () {
-      try {
-        var t = localStorage.getItem('dc_theme');
-        if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
-      } catch (e) {}
-    })();
-  </script>
+  <script src="js/theme-init.js"></script>
 </head>
 <body>
-  <header class="navbar scrolled" id="navbar">
-    <div class="container nav-container">
-      <a href="index.html" class="logo">
-        <img src="assets/icon-64.png" alt="Daily Client" class="logo-img" width="32" height="32" />
-        <span class="logo-text">Daily<span>Client</span></span>
-      </a>
+  <header class="navbar" id="navbar">
+    <div class="container nav-row">
+      <a href="index.html" class="logo"><img src="assets/icon-64.png" alt="" class="logo-img" width="28" height="28" /><span>Daily Client</span></a>
       <nav class="nav-links" id="nav-links">
-        <a href="index.html#features">Features</a>
-        <a href="index.html#download" class="btn-nav">Descargar</a>
+        <a href="index.html#funciones" data-i18n="nav_features">Funciones</a>
+        <a href="index.html#capturas" data-nav="capturas" data-i18n="nav_gallery" hidden>Capturas</a>
+        <a href="index.html#cambios" data-i18n="nav_changelog">Cambios</a>
+        <a href="index.html#faq" data-i18n="nav_faq">Preguntas</a>
       </nav>
-      <button class="menu-toggle" id="menu-toggle" aria-label="Menú" type="button">
-        <span></span><span></span><span></span>
-      </button>
+      <div class="nav-right">
+        <div class="seg" role="group" aria-label="Theme"><button type="button" data-theme-set="dark">Dark</button><button type="button" data-theme-set="light">Light</button></div>
+        <div class="seg" role="group" aria-label="Language"><button type="button" data-lang-set="es">ES</button><button type="button" data-lang-set="en">EN</button></div>
+        <a class="btn btn-outline btn-sm" id="nav-support" href="#" hidden data-i18n="nav_support">Soporte</a>
+        <a class="btn btn-primary btn-sm" href="index.html#descargar" data-i18n="nav_download">Descargar</a>
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Menú" aria-expanded="false"><span></span><span></span><span></span></button>
+      </div>
     </div>
   </header>
-
   <main class="legal-page">
-    <div class="container legal-container">
-      <a href="index.html" class="back-link">← Volver al inicio</a>
-      <h1>Términos y condiciones</h1>
-      <p class="legal-meta">Última actualización: 18 de diciembre de 2026 · Daily Studios</p>
-
+    <div class="legal-wrap">
+      <a href="index.html" class="back-link" data-i18n="back_home">← Volver al inicio</a>
+      <div data-l="es"><h1>Términos de uso y privacidad</h1><p class="legal-meta">Última actualización: 18 de diciembre de 2026 · Daily Studios</p></div>
+      <div data-l="en"><h1>Terms of use and privacy</h1><p class="legal-meta">Last updated: December 18, 2026 · Daily Studios</p></div>
       <section class="legal-block">
-        <h2>1. Aceptación</h2>
-        <p>Al descargar, instalar o usar Daily Client (“el Software”), aceptás estos términos. Si no estás de acuerdo, no uses el Software.</p>
+        <div data-l="es"><h2>1. Qué es Daily Client</h2><p>Daily Client es un launcher de Minecraft hecho por Daily Studios. Es un proyecto independiente: no tiene relación con Mojang Studios ni con Microsoft.</p></div>
+        <div data-l="en"><h2>1. What Daily Client is</h2><p>Daily Client is a Minecraft launcher made by Daily Studios. It is an independent project and has no relationship with Mojang Studios or Microsoft.</p></div>
       </section>
-
       <section class="legal-block">
-        <h2>2. Descripción del servicio</h2>
-        <p>Daily Client es un launcher de terceros para Minecraft desarrollado por Daily Studios. No está afiliado, respaldado ni asociado a Mojang Studios, Microsoft Corporation ni a ninguna de sus subsidiarias.</p>
+        <div data-l="es"><h2>2. Cómo puedes usarlo</h2><p>Puedes usarlo gratis para jugar, de forma personal. No puedes venderlo, redistribuirlo ni publicar una versión modificada como si fuera tuya sin permiso escrito de Daily Studios.</p><p>Tampoco puedes usarlo para hacer trampa en servidores ni para repartir malware.</p></div>
+        <div data-l="en"><h2>2. How you can use it</h2><p>You can use it for free to play, for personal use. You may not sell it, redistribute it or publish a modified version as your own without written permission from Daily Studios.</p><p>You also may not use it to cheat on servers or to spread malware.</p></div>
       </section>
-
       <section class="legal-block">
-        <h2>3. Cuentas y autenticación</h2>
-        <p>El inicio de sesión con cuenta de Minecraft Premium / Microsoft se realiza mediante el flujo oficial de autenticación de Microsoft. Daily Client no almacena tu contraseña. Sos responsable de la seguridad de tu cuenta de Microsoft.</p>
+        <div data-l="es"><h2>3. Tu cuenta</h2><p>El inicio de sesión usa el flujo oficial de Microsoft. Daily Client no guarda tu contraseña. Cuidar tu cuenta de Microsoft es responsabilidad tuya.</p></div>
+        <div data-l="en"><h2>3. Your account</h2><p>Sign-in uses Microsoft's official flow. Daily Client does not store your password. Keeping your Microsoft account safe is your responsibility.</p></div>
       </section>
-
       <section class="legal-block">
-        <h2>4. Uso permitido</h2>
-        <ul>
-          <li>Podés usar el Software de forma personal y no comercial según estos términos.</li>
-          <li>No está permitido modificar, descompilar, redistribuir ni vender el Software sin autorización escrita de Daily Studios.</li>
-          <li>No está permitido usar el Software para actividades ilegales, trampa en servidores, o distribución de malware.</li>
-        </ul>
+        <div data-l="es"><h2>4. Mods y contenido de terceros</h2><p>Los mods, texturas y demás contenido que instales desde Modrinth, CurseForge u otras fuentes pertenecen a sus autores y se rigen por sus propias licencias. Daily Studios no los revisa ni responde por ellos.</p></div>
+        <div data-l="en"><h2>4. Mods and third-party content</h2><p>Mods, textures and any other content you install from Modrinth, CurseForge or other sources belong to their authors and follow their own licenses. Daily Studios does not review them and is not responsible for them.</p></div>
       </section>
-
       <section class="legal-block">
-        <h2>5. Propiedad intelectual</h2>
-        <p>Daily Client, su marca, logos y código son propiedad de Daily Studios. Minecraft es una marca de Mojang / Microsoft. Todo el contenido de terceros (mods, texturas, etc.) pertenece a sus respectivos autores.</p>
+        <div data-l="es"><h2>5. Propiedad</h2><p>El nombre, el logo y el código de Daily Client son de Daily Studios. Minecraft es una marca de Mojang / Microsoft.</p></div>
+        <div data-l="en"><h2>5. Ownership</h2><p>The name, logo and code of Daily Client belong to Daily Studios. Minecraft is a trademark of Mojang / Microsoft.</p></div>
       </section>
-
       <section class="legal-block">
-        <h2>6. Limitación de responsabilidad</h2>
-        <p>El Software se ofrece “tal cual”, sin garantías de ningún tipo. Daily Studios no se responsabiliza por pérdida de datos, daños a tu equipo, bans en servidores, o cualquier perjuicio derivado del uso del launcher.</p>
+        <div data-l="es"><h2>6. Sin garantías</h2><p>El launcher se entrega tal como está. Daily Studios no se hace responsable por pérdida de datos, daños en tu equipo ni sanciones o bans en servidores.</p></div>
+        <div data-l="en"><h2>6. No warranty</h2><p>The launcher is provided as is. Daily Studios is not responsible for data loss, damage to your computer, or penalties and bans on servers.</p></div>
       </section>
-
       <section class="legal-block">
-        <h2>7. Actualizaciones</h2>
-        <p>Podemos actualizar el Software y estos términos en cualquier momento. El uso continuado después de cambios implica aceptación de los nuevos términos.</p>
+        <div data-l="es"><h2>7. Cambios</h2><p>Podemos actualizar el launcher y estos términos. Si sigues usándolo después de un cambio, entendemos que lo aceptas.</p></div>
+        <div data-l="en"><h2>7. Changes</h2><p>We may update the launcher and these terms. If you keep using it after a change, we take that as acceptance.</p></div>
       </section>
-
       <section class="legal-block" id="privacidad">
-        <h2>8. Política de privacidad</h2>
-        <p><strong>Datos que podemos procesar:</strong></p>
-        <ul>
-          <li>Información técnica anónima de errores (crash reports) si decidís enviarlos.</li>
-          <li>Datos de autenticación gestionados por Microsoft; nosotros no recibimos ni guardamos tu contraseña.</li>
-        </ul>
-        <p><strong>Lo que no hacemos:</strong></p>
-        <ul>
-          <li>No vendemos datos personales.</li>
-          <li>No incluimos trackers publicitarios invasivos.</li>
-          <li>No compartimos tu información con terceros salvo obligación legal.</li>
-        </ul>
-        <p>Si usás el sitio web, el hosting puede registrar logs estándar (IP, user-agent) según su política.</p>
+        <div data-l="es"><h2>8. Privacidad</h2><p><strong>Qué datos tratamos.</strong> Reportes de errores anónimos, solo si decides enviarlos. La autenticación la gestiona Microsoft; nosotros no recibimos tu contraseña.</p><p><strong>Qué no hacemos.</strong> No vendemos datos, no incluimos publicidad ni rastreadores y no compartimos tu información con terceros, salvo que la ley lo exija.</p><p><strong>Este sitio.</strong> El hosting puede guardar registros técnicos estándar, como la IP y el navegador.</p></div>
+        <div data-l="en"><h2>8. Privacy</h2><p><strong>What we process.</strong> Anonymous error reports, only if you choose to send them. Authentication is handled by Microsoft; we never receive your password.</p><p><strong>What we don't do.</strong> We don't sell data, we include no ads or trackers, and we don't share your information with third parties unless the law requires it.</p><p><strong>This website.</strong> The hosting provider may keep standard technical logs, such as IP address and browser.</p></div>
       </section>
-
       <section class="legal-block">
-        <h2>9. Contacto</h2>
-        <p>Para consultas legales o de privacidad: <a href="mailto:partners@dailystudios.dev">partners@dailystudios.dev</a></p>
+        <div data-l="es"><h2>9. Contacto</h2><p>Para dudas legales o de privacidad: <a href="mailto:partners@dailystudios.dev">partners@dailystudios.dev</a></p></div>
+        <div data-l="en"><h2>9. Contact</h2><p>For legal or privacy questions: <a href="mailto:partners@dailystudios.dev">partners@dailystudios.dev</a></p></div>
       </section>
     </div>
   </main>
-
-  <footer class="footer">
-    <div class="footer-bottom">
-      <div class="container">
-        <p>© 2025–2026 Daily Studios. No afiliado a Mojang ni Microsoft.</p>
-      </div>
-    </div>
-  </footer>
-
+  <footer class="footer"><div class="container"><p class="footer-bar" data-i18n="footer_copy">© 2026 Daily Studios.</p></div></footer>
+  <script src="js/i18n.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>

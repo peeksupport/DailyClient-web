@@ -6,9 +6,9 @@
   <meta name="robots" content="noindex, nofollow" />
   <meta name="referrer" content="no-referrer" />
   <meta http-equiv="X-Content-Type-Options" content="nosniff" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'none';" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; base-uri 'self'; form-action 'self';" />
   <title>Admin — Daily Client</title>
-  <link rel="icon" type="image/png" href="../assets/logo-blue.png" />
+  <link rel="icon" type="image/png" href="../assets/icon-192.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -18,7 +18,7 @@
   <!-- LOGIN -->
   <div id="login-screen" class="login-screen">
     <div class="login-card">
-      <img src="../assets/logo-blue.png" alt="" class="login-logo" width="48" height="48" />
+      <img src="../assets/icon-192.png" alt="" class="login-logo" width="48" height="48" />
       <h1>Daily Client Admin</h1>
       <p class="login-sub">Panel de administración</p>
       <form id="login-form" autocomplete="off">
@@ -35,7 +35,7 @@
   <div id="admin-app" class="admin-app" hidden>
     <aside class="sidebar">
       <div class="sidebar-brand">
-        <img src="../assets/logo-blue.png" alt="" width="28" height="28" />
+        <img src="../assets/icon-192.png" alt="" width="28" height="28" />
         <span>Daily Admin</span>
       </div>
       <nav class="sidebar-nav">
@@ -136,7 +136,7 @@
             <input type="file" id="gallery-upload" accept="image/png,image/jpeg,image/webp,image/gif" multiple hidden />
           </label>
         </div>
-        <p class="muted" style="margin-top:12px">Tip: si el JSON se hace muy pesado, subí las imágenes a <code>assets/screenshots/</code> en el repo y usá la ruta relativa.</p>
+        <p class="muted mt">Tip: si el JSON se hace muy pesado, subí las imágenes a <code>assets/screenshots/</code> en el repo y usá la ruta relativa.</p>
       </section>
 
       <!-- TAB: CHANGELOG -->
@@ -182,7 +182,7 @@
           <ol class="steps">
             <li>Editá el contenido en este panel.</li>
             <li>Pulsá <strong>Exportar JSON</strong>.</li>
-            <li>Reemplazá <code>data/content.json</code> en el repo con el archivo descargado.</li>
+            <li>Reemplazá <code>data/content.json</code> y <code>js/content-fallback.js</code> en el repo con los archivos descargados.</li>
             <li>Hacé commit y push → Render / GitHub Pages actualiza la web.</li>
           </ol>
           <p class="muted">Este panel no escribe en el servidor (hosting estático). El export es el método seguro y versionado.</p>

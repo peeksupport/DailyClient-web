@@ -1,87 +1,48 @@
-# Daily Client — Website
+# Daily Client — sitio web
 
-Sitio oficial de **Daily Client** (Daily Studios).
+Sitio estático (HTML + CSS + JS, sin dependencias ni build). Idiomas: ES / EN. Temas: oscuro / claro.
 
 ## Estructura
 
 ```
-daily-client-web/
-├── index.html          # Página principal
-├── terms.html          # Términos y privacidad
-├── admin/
-│   └── index.html      # Panel de administración
-├── data/
-│   └── content.json    # Contenido editable (fuente de verdad)
-├── css/
-│   ├── styles.css
-│   └── admin.css
-├── js/
-│   ├── content-loader.js
-│   ├── main.js
-│   └── admin.js
-├── assets/
-│   ├── logo-white.png
-│   └── logo-blue.png
-└── README.md
+index.html            Página principal
+terms.html            Términos y privacidad (ES/EN)
+admin/index.html      Panel de edición de contenido
+data/content.json     Contenido editable (fuente de verdad)
+css/styles.css        Estilos del sitio público
+css/admin.css         Estilos del panel
+js/theme-init.js      Aplica tema e idioma guardados antes de pintar
+js/i18n.js            Textos fijos de la interfaz (ES/EN)
+js/content-loader.js  Lee content.json y pinta las secciones
+js/content-fallback.js Copia de content.json para abrir el sitio sin servidor
+js/main.js            Navegación, tema, idioma, descarga, pestañas
+js/admin.js           Lógica del panel
+assets/               Logos e iconos
 ```
 
-## Secciones públicas
+## Qué se edita y dónde
 
-- Home / Hero
-- Features
-- Performance
-- **Changelog**
-- Partners
-- **FAQ**
-- Download
-- **Términos y Privacidad** (`terms.html`)
+- **Textos de contenido** (titular, funciones, FAQ, cambios, descarga, enlaces): `data/content.json` o el panel `/admin/`.
+- **Textos fijos de la interfaz** (menú, botones, pie): `js/i18n.js`.
+- **Enlace de descarga**: `site.downloadUrl`. Mientras sea `#`, el botón avisa que aún no está disponible.
+- **Discord / X**: `site.discord` y `site.twitter`. Si valen `#`, los enlaces se ocultan.
+- **Capturas**: agrega imágenes en `gallery` (o desde el panel). La sección "Capturas" y su enlace del menú aparecen solos cuando hay al menos una.
+- La vista previa del launcher en el inicio (Instancias / Mods / Cuenta) es una **maqueta HTML ilustrativa**, no una captura real. Está en `index.html`, dentro de `.showcase`.
 
 ## Panel de administración
 
-URL: `/admin/` (o `admin/index.html`)
+URL: `/admin/`. Contraseña inicial: `DailyAdmin2026!` (cámbiala antes de publicar).
 
-**Contraseña por defecto:** `DailyAdmin2026!`
+1. Edita el contenido y pulsa **Exportar JSON**: descarga `content.json` y `content-fallback.js`.
+2. Reemplaza `data/content.json` y `js/content-fallback.js` en el repositorio.
+3. Commit + push.
 
-### Cómo usar el admin
+El panel no escribe en el servidor. La contraseña se valida solo en el navegador, así que no sustituye a una autenticación real.
 
-1. Entrá a `/admin/` e iniciá sesión.
-2. Editá Sitio, Partners, Changelog, FAQ, Features.
-3. Pulsá **Exportar JSON** o **Guardar cambios**.
-4. Reemplazá `data/content.json` en el repositorio con el archivo descargado.
-5. Commit + push → la web se actualiza en Render / GitHub Pages.
+## Probar en local
 
-> Hosting estático: el admin **no escribe en el servidor**. El flujo Export → commit es el método correcto y versionado.
+```
+python3 -m http.server 8000
+```
 
-### Seguridad del admin
-
-- Hash SHA-256 de la contraseña (localStorage)
-- Rate limit: 5 intentos → bloqueo 15 min
-- Sesión 2 horas (sessionStorage)
-- Página admin con `noindex, nofollow`
-- CSP, nosniff, frame-ancestors none en todo el sitio
-- Escape de HTML al renderizar contenido dinámico
-
-**Importante:** en un sitio 100% estático, cualquier “login” del front es disuasorio, no un vault. No subas secretos reales al repo. Para auth real más adelante usá un backend (Supabase, Cloudflare Access, etc.).
-
-## Deploy
-
-### GitHub Pages
-1. Subí el repo
-2. Settings → Pages → branch `main` / root
-
-### Render
-1. New → Static Site
-2. Publish directory: `.`
-3. (Opcional) Headers de seguridad en `render.yaml` o panel de Render
-
-### Dominio
-CNAME al servicio de hosting.
-
-## Cambiar contraseña del admin
-
-Desde el panel → pestaña **Seguridad** → nueva contraseña (mín. 8 caracteres).  
-Se guarda hasheada solo en **tu navegador**. Otros admins en otros equipos siguen con la default hasta que también la cambien, o hasta que implementes backend.
-
----
-
-Hecho por **Daily Studios**
+Abre http://localhost:8000. Si abres `index.html` con doble clic también funciona, usando `content-fallback.js`.

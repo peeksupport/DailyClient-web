@@ -1,17 +1,17 @@
 :root {
-  --bg: #0a0e17;
-  --bg-elevated: #0f1520;
-  --bg-card: #131a27;
+  --bg: #08090b;
+  --bg-elevated: #0c0e12;
+  --bg-card: #111318;
   --border: rgba(255,255,255,0.08);
   --text: #e8edf5;
   --text-muted: #8b9bb4;
   --text-dim: #5c6b82;
-  --accent: #3b82f6;
-  --accent-soft: rgba(59,130,246,0.15);
+  --accent: #00acfe;
+  --accent-soft: rgba(0,172,254,0.14);
   --danger: #ef4444;
   --success: #22c55e;
   --radius: 10px;
-  --font: 'Inter', system-ui, sans-serif;
+  --font: 'Geist', 'Inter', system-ui, sans-serif;
 }
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -38,7 +38,7 @@ code {
   align-items: center;
   justify-content: center;
   padding: 24px;
-  background: radial-gradient(ellipse 60% 50% at 50% 0%, rgba(59,130,246,0.1), transparent);
+  background: radial-gradient(ellipse 60% 50% at 50% 0%, rgba(0,172,254,0.08), transparent);
 }
 
 .login-card {
@@ -407,3 +407,5 @@ code {
   border: 1px solid var(--border);
   background: var(--bg);
 }
+
+.mt { margin-top: 12px; }

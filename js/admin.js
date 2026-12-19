@@ -509,7 +509,12 @@
     a.download = 'content.json';
     a.click();
     URL.revokeObjectURL(a.href);
-    showToast('content.json descargado', 'success');
+    const fb = new Blob(['/* Copia de data/content.json para abrir el sitio sin servidor (file://). */\nwindow.DC_FALLBACK = ' + JSON.stringify(content) + ';\n'], { type: 'text/javascript' });
+    const b = document.createElement('a');
+    b.href = URL.createObjectURL(fb);
+    b.download = 'content-fallback.js';
+    setTimeout(() => { b.click(); URL.revokeObjectURL(b.href); }, 300);
+    showToast('content.json y content-fallback.js descargados', 'success');
   }
 
   function importJson(file) {

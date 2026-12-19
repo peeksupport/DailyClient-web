@@ -2,235 +2,197 @@
 <html lang="es" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Daily Client — Minecraft launcher by Daily Studios." />
-  <meta name="theme-color" content="#07090e" />
-  <meta name="referrer" content="strict-origin-when-cross-origin" />
-  <meta http-equiv="X-Content-Type-Options" content="nosniff" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'none';" />
-  <title>Daily Client</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self'; base-uri 'self'; form-action 'self'" />
+  <title>Daily Client — launcher de Minecraft para Windows</title>
+  <meta name="description" content="Launcher de Minecraft gratuito: inicio de sesión con Microsoft, instancias con Fabric y mods de Modrinth y CurseForge." />
+  <meta name="theme-color" content="#08090b" />
   <link rel="icon" href="assets/favicon.ico" sizes="any" />
-  <link rel="icon" type="image/png" sizes="32x32" href="assets/icon-32.png" />
-  <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png" />
+  <link rel="icon" type="image/png" href="assets/icon-192.png" />
   <link rel="apple-touch-icon" href="assets/icon-180.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/styles.css" />
-  <script>
-    (function () {
-      try {
-        var t = localStorage.getItem('dc_theme');
-        if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
-        var l = localStorage.getItem('dc_lang');
-        if (l === 'en' || l === 'es') document.documentElement.lang = l;
-      } catch (e) {}
-    })();
-  </script>
+  <script src="js/theme-init.js"></script>
 </head>
 <body>
   <header class="navbar" id="navbar">
     <div class="container nav-row">
-      <a href="#home" class="logo">
-        <img src="assets/icon-64.png" alt="" class="logo-img" width="34" height="34" />
-        <span>Daily<span>Client</span></span>
-      </a>
+      <a href="index.html" class="logo"><img src="assets/icon-64.png" alt="" class="logo-img" width="28" height="28" /><span>Daily Client</span></a>
       <nav class="nav-links" id="nav-links">
-        <a href="#features" data-i18n="nav_features">Funciones</a>
-        <a href="#gallery" data-i18n="nav_gallery">Galería</a>
-        <a href="#changelog" data-i18n="nav_changelog">Registro de cambios</a>
+        <a href="#funciones" data-i18n="nav_features">Funciones</a>
+        <a href="#capturas" data-nav="capturas" data-i18n="nav_gallery" hidden>Capturas</a>
+        <a href="#cambios" data-i18n="nav_changelog">Cambios</a>
         <a href="#faq" data-i18n="nav_faq">Preguntas</a>
-        <a href="#download" class="btn-nav" data-i18n="nav_download">Descargar</a>
       </nav>
-      <div class="controls">
-        <div class="ctrl" role="group" aria-label="Theme">
-          <button type="button" id="theme-dark" data-theme-set="dark">Dark</button>
-          <button type="button" id="theme-light" data-theme-set="light">Light</button>
-        </div>
-        <div class="ctrl" role="group" aria-label="Language">
-          <button type="button" id="lang-es" data-lang-set="es">ES</button>
-          <button type="button" id="lang-en" data-lang-set="en">EN</button>
-        </div>
-        <button class="menu-toggle" id="menu-toggle" aria-label="Menu" type="button">
-          <span></span><span></span><span></span>
-        </button>
+      <div class="nav-right">
+        <div class="seg" role="group" aria-label="Theme"><button type="button" data-theme-set="dark">Dark</button><button type="button" data-theme-set="light">Light</button></div>
+        <div class="seg" role="group" aria-label="Language"><button type="button" data-lang-set="es">ES</button><button type="button" data-lang-set="en">EN</button></div>
+        <a class="btn btn-outline btn-sm" id="nav-support" href="#" hidden data-i18n="nav_support">Soporte</a>
+        <a class="btn btn-primary btn-sm" href="#descargar" data-i18n="nav_download">Descargar</a>
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Menú" aria-expanded="false"><span></span><span></span><span></span></button>
       </div>
     </div>
   </header>
 
-  <section class="hero" id="home">
-    <div class="container hero-grid">
-      <div class="reveal">
-        <p class="kicker">Daily Studios</p>
-        <h1 id="hero-title">Un launcher de Minecraft<br /><em>claro y estable</em></h1>
-        <p class="lead" id="hero-desc"></p>
-        <div class="hero-actions">
-          <a href="#download" class="btn btn-primary" data-i18n="hero_cta">Descargar</a>
-          <a href="#gallery" class="btn btn-ghost" data-i18n="hero_secondary">Ver capturas</a>
+  <main>
+    <section class="hero">
+      <div class="container">
+        <h1 id="hero-title" class="reveal">Entra a Minecraft sin vueltas.</h1>
+        <p class="lead reveal" id="hero-desc">Daily Client es un launcher para Windows. Inicias sesión con Microsoft, creas una instancia y juegas.</p>
+        <div class="hero-actions reveal">
+          <div class="dl">
+            <a class="btn btn-primary btn-lg js-download" href="#"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 5.5 10.5 4.4v7H3zm8.5-1.2L21 3v8.4h-9.5zM3 12.6h7.5v7L3 18.5zm8.5 0H21V21l-9.5-1.3z"/></svg><span class="js-download-text">Descargar para Windows</span></a>
+            <button class="btn btn-primary btn-lg dl-toggle" id="dl-toggle" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="dl-menu" aria-label="Otras plataformas" data-i18n-aria="dl_other"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg></button>
+            <div class="dl-menu" id="dl-menu" hidden>
+              <a class="js-download" href="#"><span><span class="js-platform">Windows</span></span><small class="js-version">v1.0.0</small></a>
+              <span class="item"><span data-i18n="dl_mac">macOS</span><small data-i18n="dl_soon">Próximamente</small></span>
+              <span class="item"><span data-i18n="dl_linux">Linux</span><small data-i18n="dl_soon">Próximamente</small></span>
+            </div>
+          </div>
+          <a class="btn btn-outline btn-lg" href="#funciones" data-i18n="hero_secondary">Ver funciones</a>
         </div>
-      </div>
-      <div class="brand-stage reveal" aria-hidden="true">
-        <div class="app-window">
-          <div class="win-bar"><i></i><i></i><i></i><b>Daily Client</b></div>
-          <div class="win-body">
-            <aside class="win-side">
-              <div class="win-brand"><img src="assets/icon-64.png" alt="" width="24" height="24" /><span>Daily Client</span></div>
-              <div class="win-nav on">Instances</div>
-              <div class="win-nav">Mods</div>
-              <div class="win-nav">Skins</div>
-              <div class="win-nav">Settings</div>
-              <div class="win-user">Microsoft</div>
-            </aside>
-            <div class="win-main">
-              <div class="win-head"><strong>Instances</strong><span class="win-chip">1.21.1</span></div>
-              <div class="win-grid">
-                <div class="inst"><div class="inst-art g1"></div><div class="inst-info"><div><span>Survival</span><small>1.21.1</small></div><div class="inst-play"></div></div></div>
-                <div class="inst"><div class="inst-art g2"></div><div class="inst-info"><div><span>Events</span><small>1.20.1</small></div><div class="inst-play"></div></div></div>
-                <div class="inst"><div class="inst-art g3"></div><div class="inst-info"><div><span>Vanilla</span><small>1.21.4</small></div><div class="inst-play"></div></div></div>
-                <div class="inst"><div class="inst-art g4"></div><div class="inst-info"><div><span>Modded</span><small>1.20.1</small></div><div class="inst-play"></div></div></div>
+        <p class="hero-meta mono reveal" id="hero-meta"></p>
+
+        <div class="showcase reveal" id="showcase">
+          <div class="tabs" role="tablist">
+            <button class="tab active" role="tab" type="button" data-tab="instances" data-i18n="tab_instances">Instancias</button>
+            <button class="tab" role="tab" type="button" data-tab="mods" data-i18n="tab_mods">Mods</button>
+            <button class="tab" role="tab" type="button" data-tab="account" data-i18n="tab_account">Cuenta</button>
+          </div>
+          <div class="app" aria-hidden="true">
+            <div class="app-bar"><b>Daily Client</b><span class="mono js-version">v1.0.0</span></div>
+            <div class="app-body">
+              <aside class="app-side">
+                <button class="side-item active" type="button" tabindex="-1" data-tab="instances"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5"/></svg><span data-i18n="tab_instances">Instancias</span></button>
+                <button class="side-item" type="button" tabindex="-1" data-tab="mods"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 16V8l-9-5-9 5v8l9 5z"/><path d="M3.3 7.5 12 12l8.7-4.5M12 22v-10"/></svg><span data-i18n="tab_mods">Mods</span></button>
+                <button class="side-item" type="button" tabindex="-1" data-tab="account"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg><span data-i18n="tab_account">Cuenta</span></button>
+                <div class="side-user"><span class="avatar"></span><span data-i18n="mock_user">Jugador</span></div>
+              </aside>
+              <div>
+                <div class="pane active" data-pane="instances">
+                  <div class="pane-head"><h4 data-i18n="tab_instances">Instancias</h4><span class="btn btn-outline btn-sm" data-i18n="mock_new">Nueva instancia</span></div>
+                  <div class="row"><span class="tile a"></span><div class="grow"><strong>Survival</strong><small class="mono">1.21.1 · Fabric</small></div><span class="btn btn-primary btn-sm" data-i18n="mock_play">Jugar</span></div>
+                  <div class="row"><span class="tile b"></span><div class="grow"><strong>Eventos</strong><small class="mono">1.20.1 · Fabric</small></div><span class="btn btn-outline btn-sm" data-i18n="mock_play">Jugar</span></div>
+                  <div class="row"><span class="tile c"></span><div class="grow"><strong>Vanilla</strong><small class="mono">1.21.4</small></div><span class="btn btn-outline btn-sm" data-i18n="mock_play">Jugar</span></div>
+                  <div class="row"><span class="tile d"></span><div class="grow"><strong>Pruebas</strong><small class="mono">1.21.1 · Fabric</small></div><span class="btn btn-outline btn-sm" data-i18n="mock_play">Jugar</span></div>
+                </div>
+                <div class="pane" data-pane="mods">
+                  <div class="pane-head"><h4 data-i18n="tab_mods">Mods</h4></div>
+                  <div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><span data-i18n="mock_search">Buscar en Modrinth y CurseForge</span></div>
+                  <div class="row"><span class="tile a"></span><div class="grow"><strong>Sodium</strong><small class="mono">Modrinth</small></div><span class="btn btn-primary btn-sm" data-i18n="mock_install">Instalar</span></div>
+                  <div class="row"><span class="tile c"></span><div class="grow"><strong>Lithium</strong><small class="mono">Modrinth</small></div><span class="btn btn-outline btn-sm" data-i18n="mock_install">Instalar</span></div>
+                  <div class="row"><span class="tile b"></span><div class="grow"><strong>Iris Shaders</strong><small class="mono">Modrinth</small></div><span class="btn btn-outline btn-sm" data-i18n="mock_install">Instalar</span></div>
+                  <div class="row"><span class="tile d"></span><div class="grow"><strong>Mod Menu</strong><small class="mono">CurseForge</small></div><span class="btn btn-outline btn-sm" data-i18n="mock_install">Instalar</span></div>
+                </div>
+                <div class="pane" data-pane="account">
+                  <div class="pane-head"><h4 data-i18n="tab_account">Cuenta</h4></div>
+                  <div class="row"><span class="tile a"></span><div class="grow"><strong data-i18n="mock_ms">Cuenta de Microsoft</strong><small data-i18n="mock_signed">Sesión iniciada</small></div><span class="badge mono">OK</span></div>
+                  <div class="row"><div class="grow"><strong data-i18n="mock_opt1">Actualizar el launcher automáticamente</strong></div><span class="switch on"></span></div>
+                  <div class="row"><div class="grow"><strong data-i18n="mock_opt2">Cerrar el launcher al abrir el juego</strong></div><span class="switch"></span></div>
+                  <div class="row"><div class="grow"><strong data-i18n="mock_opt3">Mostrar la consola de juego</strong></div><span class="switch"></span></div>
+                </div>
               </div>
-              <div class="win-bottom"><span>Ready</span><div class="win-progress"></div></div>
             </div>
           </div>
         </div>
-        <div class="float-chip chip-a">Microsoft</div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section class="section" id="features">
-    <div class="container">
-      <div class="section-head reveal">
-        <p class="kicker" data-i18n="features_label">Funciones</p>
-        <h2 data-i18n="features_title">Funciones principales</h2>
-        <p data-i18n="features_sub">Capacidades orientadas a un uso cotidiano del launcher.</p>
+    <section class="section first-section" id="funciones">
+      <div class="container">
+        <div class="section-head reveal"><h2 data-i18n="features_title">Lo que trae</h2><p data-i18n="features_sub">Solo lo que necesitas para entrar a jugar.</p></div>
+        <div class="features" id="features-grid"></div>
       </div>
-      <div class="features" id="features-grid"></div>
-    </div>
-  </section>
+    </section>
 
-  <section class="section section-muted" id="gallery">
-    <div class="container">
-      <div class="section-head reveal">
-        <p class="kicker" data-i18n="gallery_label">Galería</p>
-        <h2 data-i18n="gallery_title">Interfaz del launcher</h2>
-        <p data-i18n="gallery_sub">Capturas de la aplicación en uso.</p>
+    <section class="section" id="esencial">
+      <div class="container">
+        <div class="section-head reveal"><h2 data-i18n="essentials_title">Antes de descargar</h2><p data-i18n="essentials_sub">Tres cosas que conviene saber.</p></div>
+        <div class="essentials" id="perf-grid"></div>
       </div>
-      <div class="gallery" id="gallery-grid"></div>
-    </div>
-  </section>
+    </section>
 
-  <section class="section" id="performance">
-    <div class="container">
-      <div class="section-head reveal">
-        <p class="kicker" data-i18n="focus_label">Enfoque</p>
-        <h2 data-i18n="focus_title">Criterios de diseño</h2>
-        <p data-i18n="focus_sub">Decisiones técnicas orientadas a claridad y estabilidad.</p>
+    <section class="section" id="capturas" hidden>
+      <div class="container">
+        <div class="section-head reveal"><h2 data-i18n="gallery_title">Así se ve</h2><p data-i18n="gallery_sub">Capturas del launcher.</p></div>
+        <div class="gallery" id="gallery-grid"></div>
       </div>
-      <div class="focus-grid" id="perf-grid"></div>
-    </div>
-  </section>
+    </section>
 
-  <section class="section section-muted" id="changelog">
-    <div class="container narrow">
-      <div class="section-head reveal">
-        <p class="kicker" data-i18n="changelog_label">Registro de cambios</p>
-        <h2 data-i18n="changelog_title">Historial de versiones</h2>
+    <section class="section" id="cambios">
+      <div class="container">
+        <div class="section-head reveal"><h2 data-i18n="changelog_title">Cambios</h2><p data-i18n="changelog_sub">Qué trae cada versión.</p></div>
+        <div class="changelog" id="changelog-list"></div>
       </div>
-      <div class="timeline" id="changelog-list"></div>
-    </div>
-  </section>
+    </section>
 
-  <section class="section" id="partners">
-    <div class="container">
-      <div class="section-head reveal">
-        <p class="kicker" data-i18n="partners_label">Colaboraciones</p>
-        <h2 data-i18n="partners_title">Colaboradores</h2>
+    <section class="section" id="faq">
+      <div class="container faq-wrap">
+        <div class="side reveal"><h2 data-i18n="faq_title">Preguntas frecuentes</h2><p data-i18n="faq_sub">Si no ves la tuya, escríbenos.</p></div>
+        <div class="faq" id="faq-list"></div>
       </div>
-      <div class="partners" id="partners-grid"></div>
-      <div class="partners-note reveal">
-        <p data-i18n="partners_cta">Si administra un servidor o comunidad y desea colaborar, puede escribirnos.</p>
-        <a href="mailto:partners@dailystudios.dev" class="btn btn-ghost" id="partners-email" data-i18n="partners_btn">Contacto</a>
-      </div>
-    </div>
-  </section>
+    </section>
 
-  <section class="section section-muted" id="faq">
-    <div class="container narrow">
-      <div class="section-head reveal">
-        <p class="kicker" data-i18n="faq_label">Preguntas frecuentes</p>
-        <h2 data-i18n="faq_title">Consultas habituales</h2>
+    <section class="section" id="colaboradores">
+      <div class="container partners-row">
+        <div class="partners" id="partners-grid"></div>
+        <div class="partners-cta"><span data-i18n="partners_cta">¿Tienes un servidor o una comunidad y quieres trabajar con nosotros?</span><a class="btn btn-outline btn-sm" id="partners-email" href="#" data-i18n="partners_btn">Escríbenos</a></div>
       </div>
-      <div class="faq" id="faq-list"></div>
-    </div>
-  </section>
+    </section>
 
-  <section class="section" id="download">
-    <div class="container">
-      <div class="download-box reveal">
-        <div>
-          <p class="kicker" data-i18n="download_label">Descarga</p>
-          <h2 data-i18n="download_title">Obtener Daily Client</h2>
-          <p id="download-platform-text"></p>
-          <ul class="checks" id="download-list"></ul>
-        </div>
-        <div class="download-side">
-          <img src="assets/icon-192.png" alt="" class="download-icon" width="76" height="76" />
-          <a href="#" class="btn btn-primary btn-lg" id="download-btn" rel="noopener">
-            <span id="download-btn-text">Descargar</span>
-          </a>
-          <p class="meta" id="download-meta"></p>
-          <p class="meta small"><span data-i18n="download_terms">Al descargar, acepta los</span> <a href="terms.html" data-i18n="terms_link">términos de uso</a>.</p>
+    <section class="download" id="descargar">
+      <div class="container">
+        <div class="download-box reveal">
+          <div>
+            <h2 data-i18n="download_title">Descarga Daily Client</h2>
+            <p class="sub" data-i18n="download_sub">Es gratis y se instala en un minuto.</p>
+            <ul class="checks" id="download-list"></ul>
+          </div>
+          <div class="download-side">
+            <img class="download-icon" src="assets/logo-rounded.png" alt="" width="76" height="76" />
+            <a class="btn btn-primary btn-lg js-download" href="#"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 5.5 10.5 4.4v7H3zm8.5-1.2L21 3v8.4h-9.5zM3 12.6h7.5v7L3 18.5zm8.5 0H21V21l-9.5-1.3z"/></svg><span class="js-download-text">Descargar para Windows</span></a>
+            <p class="meta mono" id="download-meta"></p>
+            <p class="meta" id="download-platform-text"></p>
+            <p class="meta"><span data-i18n="download_terms">Al descargar aceptas los</span> <a href="terms.html" data-i18n="terms_link">términos de uso</a>.</p>
+          </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
+  </main>
 
   <footer class="footer">
-    <div class="container footer-grid">
-      <div class="footer-brand">
-        <a href="#home" class="logo">
-          <img src="assets/icon-64.png" alt="" class="logo-img" width="34" height="34" />
-          <span>Daily<span>Client</span></span>
-        </a>
-        <p>Daily Studios</p>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand"><a href="index.html" class="logo"><img src="assets/icon-64.png" alt="" class="logo-img" width="28" height="28" /><span>Daily Client</span></a><p data-i18n="footer_tag">Un launcher de Minecraft hecho por Daily Studios.</p></div>
+        <div><h5 data-i18n="footer_product">Producto</h5><ul>
+          <li><a href="#funciones" data-i18n="nav_features">Funciones</a></li>
+          <li><a href="#cambios" data-i18n="nav_changelog">Cambios</a></li>
+          <li><a href="#faq" data-i18n="nav_faq">Preguntas</a></li>
+          <li><a href="#descargar" data-i18n="nav_download">Descargar</a></li></ul></div>
+        <div><h5 data-i18n="footer_legal">Legal</h5><ul>
+          <li><a href="terms.html" data-i18n="footer_terms">Términos</a></li>
+          <li><a href="terms.html#privacidad" data-i18n="footer_privacy">Privacidad</a></li></ul></div>
+        <div><h5 data-i18n="footer_contact">Contacto</h5><ul>
+          <li><a id="footer-contact" href="#" data-i18n="footer_mail">Correo</a></li>
+          <li><a data-social="discord" href="#" hidden>Discord</a></li>
+          <li><a data-social="twitter" href="#" hidden>X / Twitter</a></li></ul></div>
       </div>
-      <div class="footer-cols">
-        <div>
-          <h5 data-i18n="footer_product">Producto</h5>
-          <a href="#features" data-i18n="nav_features">Funciones</a>
-          <a href="#gallery" data-i18n="nav_gallery">Galería</a>
-          <a href="#download" data-i18n="nav_download">Descargar</a>
-        </div>
-        <div>
-          <h5 data-i18n="footer_info">Información</h5>
-          <a href="#changelog" data-i18n="nav_changelog">Registro de cambios</a>
-          <a href="#faq" data-i18n="nav_faq">Preguntas</a>
-          <a href="#partners" data-i18n="partners_title">Colaboradores</a>
-        </div>
-        <div>
-          <h5 data-i18n="footer_legal">Legal</h5>
-          <a href="terms.html" data-i18n="footer_terms">Términos</a>
-          <a href="terms.html#privacidad" data-i18n="footer_privacy">Privacidad</a>
-          <a href="mailto:partners@dailystudios.dev" id="footer-contact" data-i18n="footer_contact">Contacto</a>
-        </div>
-      </div>
-    </div>
-    <div class="footer-bar">
-      <div class="container">
-        <p data-i18n="footer_copy">© 2025–2026 Daily Studios. No afiliado a Mojang ni a Microsoft.</p>
-      </div>
+      <p class="footer-bar" data-i18n="footer_copy">© 2026 Daily Studios.</p>
     </div>
   </footer>
 
-  <div class="lightbox" id="lightbox" hidden>
-    <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close">×</button>
-    <img src="" alt="" id="lightbox-img" />
+  <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true">
+    <button class="lightbox-close" id="lightbox-close" type="button" aria-label="Cerrar">×</button>
+    <img id="lightbox-img" src="" alt="" />
     <p id="lightbox-caption"></p>
   </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="js/i18n.js"></script>
-  <script src="js/content-loader.js"></script>
+  <script src="js/content-fallback.js"></script>
   <script src="js/main.js"></script>
+  <script src="js/content-loader.js"></script>
 </body>
 </html>

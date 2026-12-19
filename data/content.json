@@ -5,92 +5,131 @@
     "version": "1.0.0",
     "downloadUrl": "#",
     "downloadSize": "~45 MB",
-    "downloadPlatform": { "es": "Windows", "en": "Windows" },
+    "downloadPlatform": {
+      "es": "Windows",
+      "en": "Windows"
+    },
     "emailPartners": "partners@dailystudios.dev",
     "discord": "#",
     "twitter": "#",
     "tagline": {
-      "es": "Un launcher de Minecraft claro, estable y sin complicaciones.",
-      "en": "A clear, stable Minecraft launcher without the clutter."
+      "es": "Entra a Minecraft sin vueltas.",
+      "en": "Get into Minecraft without the detour."
     },
     "description": {
-      "es": "Daily Client permite iniciar sesión con cuenta de Microsoft, gestionar instancias y preparar el entorno de juego con el menor número de pasos posible.",
-      "en": "Daily Client lets you sign in with a Microsoft account, manage instances, and get into the game with as few steps as possible."
+      "es": "Daily Client es un launcher para Windows. Inicias sesión con tu cuenta de Microsoft, creas una instancia con la versión que quieras y juegas. Los mods se instalan desde Modrinth y CurseForge sin salir de la app.",
+      "en": "Daily Client is a launcher for Windows. Sign in with your Microsoft account, create an instance with the version you want, and play. Mods install from Modrinth and CurseForge without leaving the app."
     }
   },
   "features": [
     {
       "icon": "zap",
-      "title": { "es": "Inicio ágil", "en": "Quick startup" },
+      "title": {
+        "es": "Se abre rápido",
+        "en": "Opens fast"
+      },
       "description": {
-        "es": "El launcher está diseñado para abrirse con rapidez y mostrar las instancias disponibles sin demoras innecesarias.",
-        "en": "The launcher is built to open quickly and present your instances without unnecessary delay."
+        "es": "Lo primero que ves al abrirlo son tus instancias, listas para jugar. Sin pantallas de bienvenida ni esperas de relleno.",
+        "en": "The first thing you see is your instances, ready to play. No splash screens, no filler waiting."
       }
     },
     {
       "icon": "grid",
-      "title": { "es": "Instancias independientes", "en": "Independent instances" },
+      "title": {
+        "es": "Una instancia por cada setup",
+        "en": "One instance per setup"
+      },
       "description": {
-        "es": "Cada perfil mantiene su propia versión, mods y configuración. Puede alternar entre entornos sin interferencias.",
-        "en": "Each profile keeps its own version, mods, and settings. Switch environments without interference."
+        "es": "Cada instancia tiene su propia versión de Minecraft, sus mods y su configuración. Tu survival y tu mundo de pruebas no se pisan entre sí.",
+        "en": "Each instance has its own Minecraft version, mods and settings. Your survival world and your testing world never step on each other."
       }
     },
     {
       "icon": "shield",
-      "title": { "es": "Autenticación oficial", "en": "Official authentication" },
+      "title": {
+        "es": "Login oficial de Microsoft",
+        "en": "Official Microsoft login"
+      },
       "description": {
-        "es": "El acceso con cuenta premium se realiza mediante el flujo de Microsoft. La contraseña no se almacena en Daily Client.",
-        "en": "Premium account access uses the official Microsoft flow. Daily Client does not store your password."
+        "es": "Inicias sesión con el flujo de Microsoft. Daily Client no guarda tu contraseña.",
+        "en": "You sign in through Microsoft's own flow. Daily Client doesn't store your password."
       }
     },
     {
       "icon": "box",
-      "title": { "es": "Gestión de mods", "en": "Mod management" },
+      "title": {
+        "es": "Mods desde Modrinth y CurseForge",
+        "en": "Mods from Modrinth and CurseForge"
+      },
       "description": {
-        "es": "Instalación y actualización de mods con soporte para fuentes habituales como Modrinth y CurseForge.",
-        "en": "Install and update mods with support for common sources such as Modrinth and CurseForge."
+        "es": "Busca, instala y actualiza mods desde el launcher, sin abrir el navegador ni mover archivos a mano.",
+        "en": "Search, install and update mods from the launcher, with no browser tabs and no moving files around."
       }
     },
     {
       "icon": "settings",
-      "title": { "es": "Configuración ordenada", "en": "Clear settings" },
+      "title": {
+        "es": "Ajustes sin laberintos",
+        "en": "Settings without the maze"
+      },
       "description": {
-        "es": "Las opciones relevantes están agrupadas de forma comprensible, sin menús superfluos.",
-        "en": "Relevant options are grouped in a clear structure, without superfluous menus."
+        "es": "Las opciones están agrupadas por tema y no hay menús escondidos dentro de otros menús.",
+        "en": "Options are grouped by topic, and there are no menus hidden inside other menus."
       }
     },
     {
       "icon": "edit",
-      "title": { "es": "Actualizaciones automáticas", "en": "Automatic updates" },
+      "title": {
+        "es": "Se actualiza solo",
+        "en": "Updates itself"
+      },
       "description": {
-        "es": "Las nuevas versiones del launcher pueden aplicarse en segundo plano para mantener el entorno al día.",
-        "en": "New launcher versions can be applied in the background so your setup stays current."
+        "es": "Cuando sale una versión nueva del launcher, se instala en segundo plano. Tú no tienes que hacer nada.",
+        "en": "When a new launcher version comes out it installs in the background. You don't have to do anything."
       }
     }
   ],
   "performance": [
     {
-      "value": { "es": "Liviano", "en": "Lightweight" },
-      "title": { "es": "Uso moderado de recursos", "en": "Moderate resource use" },
+      "value": {
+        "es": "Fabric",
+        "en": "Fabric"
+      },
+      "title": {
+        "es": "Desde el primer día",
+        "en": "From day one"
+      },
       "description": {
-        "es": "Priorizamos un consumo contenido de memoria y CPU mientras el launcher permanece abierto.",
-        "en": "We prioritize restrained memory and CPU use while the launcher remains open."
+        "es": "Puedes crear instancias con Fabric desde la versión 1.0. El soporte para más versiones de Minecraft se amplía con el tiempo.",
+        "en": "You can create Fabric instances from version 1.0. Support for more Minecraft versions grows over time."
       }
     },
     {
-      "value": { "es": "Directo", "en": "Direct" },
-      "title": { "es": "Menos pasos hasta jugar", "en": "Fewer steps to play" },
+      "value": {
+        "es": "Gratis",
+        "en": "Free"
+      },
+      "title": {
+        "es": "Sin edición de pago",
+        "en": "No paid edition"
+      },
       "description": {
-        "es": "La interfaz se orienta a reducir fricción entre abrir el programa y entrar al mundo.",
-        "en": "The interface aims to reduce friction between opening the app and joining a world."
+        "es": "El launcher no cuesta nada y no existe una versión premium.",
+        "en": "The launcher costs nothing and there is no premium version."
       }
     },
     {
-      "value": { "es": "Enfocado", "en": "Focused" },
-      "title": { "es": "Sin funciones de relleno", "en": "No filler features" },
+      "value": {
+        "es": "Windows",
+        "en": "Windows"
+      },
+      "title": {
+        "es": "Por ahora, solo Windows",
+        "en": "Windows only, for now"
+      },
       "description": {
-        "es": "Incluimos únicamente lo necesario para gestionar el juego de forma fiable.",
-        "en": "We include only what is needed to manage the game reliably."
+        "es": "La compilación actual es únicamente para Windows. macOS y Linux están en los planes, todavía sin fecha.",
+        "en": "The current build is Windows only. macOS and Linux are planned, with no date yet."
       }
     }
   ],
@@ -99,8 +138,8 @@
       "id": "ds",
       "name": "Daily Studios",
       "description": {
-        "es": "Desarrollo y mantenimiento de Daily Client",
-        "en": "Development and maintenance of Daily Client"
+        "es": "Desarrolla y mantiene Daily Client",
+        "en": "Builds and maintains Daily Client"
       },
       "logoText": "DS",
       "url": "#"
@@ -112,22 +151,24 @@
       "date": "2026-12-18",
       "title": {
         "es": "Primera versión pública",
-        "en": "Initial public release"
+        "en": "First public release"
       },
-      "tags": ["major"],
+      "tags": [
+        "release"
+      ],
       "changes": {
         "es": [
-          "Publicación de Daily Client",
-          "Compatibilidad con Fabric",
+          "Primera versión pública del launcher",
+          "Instancias con Fabric",
           "Inicio de sesión con Microsoft",
-          "Administración de instancias y mods",
+          "Instalación y actualización de mods",
           "Actualizaciones automáticas del launcher"
         ],
         "en": [
-          "Daily Client public release",
-          "Fabric compatibility",
-          "Microsoft account sign-in",
-          "Instance and mod management",
+          "First public release of the launcher",
+          "Fabric instances",
+          "Microsoft sign-in",
+          "Mod installation and updates",
           "Automatic launcher updates"
         ]
       }
@@ -136,77 +177,79 @@
   "faq": [
     {
       "question": {
-        "es": "¿Daily Client es gratuito?",
-        "en": "Is Daily Client free?"
+        "es": "¿Es gratis?",
+        "en": "Is it free?"
       },
       "answer": {
-        "es": "Sí. El launcher se distribuye sin costo. No existe una edición de pago del cliente.",
-        "en": "Yes. The launcher is distributed at no cost. There is no paid edition of the client."
+        "es": "Sí. No hay versión de pago ni funciones bloqueadas.",
+        "en": "Yes. There's no paid version and no locked features."
       }
     },
     {
       "question": {
-        "es": "¿Puedo utilizar mi cuenta de Minecraft Premium?",
-        "en": "Can I use my Minecraft Premium account?"
+        "es": "¿Puedo usar mi cuenta de Minecraft?",
+        "en": "Can I use my Minecraft account?"
       },
       "answer": {
-        "es": "Sí. La autenticación se realiza a través del proceso oficial de Microsoft. Daily Client no almacena su contraseña.",
-        "en": "Yes. Authentication uses the official Microsoft process. Daily Client does not store your password."
+        "es": "Sí. Inicias sesión con tu cuenta de Microsoft, igual que en el launcher oficial. Daily Client no guarda tu contraseña.",
+        "en": "Yes. You sign in with your Microsoft account, just like in the official launcher. Daily Client doesn't store your password."
       }
     },
     {
       "question": {
-        "es": "¿Qué versiones de Minecraft son compatibles?",
-        "en": "Which Minecraft versions are supported?"
+        "es": "¿Qué versiones de Minecraft soporta?",
+        "en": "Which Minecraft versions does it support?"
       },
       "answer": {
-        "es": "Puede crear instancias con distintas versiones. Fabric está disponible desde el lanzamiento inicial; el soporte se amplía de forma progresiva.",
-        "en": "You can create instances for different versions. Fabric is available from the initial release; support expands over time."
+        "es": "Puedes crear instancias de distintas versiones. Fabric funciona desde el primer lanzamiento y el resto del soporte se va ampliando.",
+        "en": "You can create instances for different versions. Fabric works from the first release and the rest of the support keeps growing."
       }
     },
     {
       "question": {
-        "es": "¿Daily Client está afiliado a Mojang o Microsoft?",
-        "en": "Is Daily Client affiliated with Mojang or Microsoft?"
+        "es": "¿Tiene relación con Mojang o Microsoft?",
+        "en": "Is it affiliated with Mojang or Microsoft?"
       },
       "answer": {
-        "es": "No. Se trata de un proyecto independiente desarrollado por Daily Studios.",
-        "en": "No. It is an independent project developed by Daily Studios."
+        "es": "No. Daily Client es un proyecto independiente de Daily Studios.",
+        "en": "No. Daily Client is an independent project by Daily Studios."
       }
     },
     {
       "question": {
-        "es": "¿Existe versión para macOS o Linux?",
+        "es": "¿Hay versión para macOS o Linux?",
         "en": "Is there a macOS or Linux version?"
       },
       "answer": {
-        "es": "La compilación estable actual está disponible para Windows. Las versiones para macOS y Linux forman parte del plan de desarrollo.",
-        "en": "The current stable build is available for Windows. macOS and Linux builds are part of the development plan."
+        "es": "Por ahora solo para Windows. macOS y Linux están en los planes, pero todavía sin fecha.",
+        "en": "Windows only for now. macOS and Linux are planned, but there's no date yet."
       }
     },
     {
       "question": {
-        "es": "¿Cómo puedo informar un problema?",
-        "en": "How can I report an issue?"
+        "es": "¿Cómo reporto un problema?",
+        "en": "How do I report a problem?"
       },
       "answer": {
-        "es": "Puede contactarnos por Discord o correo electrónico. Incluya, de ser posible, la versión del launcher, el sistema operativo y una descripción del incidente.",
-        "en": "You can reach us via Discord or email. When possible, include the launcher version, operating system, and a description of the issue."
+        "es": "Escríbenos por Discord o por correo. Ayuda mucho que nos cuentes la versión del launcher, tu sistema operativo y qué pasó justo antes del error.",
+        "en": "Write to us on Discord or by email. It helps a lot if you tell us the launcher version, your operating system and what happened right before the error."
       }
     }
   ],
   "downloadChecklist": {
     "es": [
-      "Inicio de sesión con cuenta Microsoft",
-      "Compatibilidad con Fabric",
+      "Inicio de sesión con Microsoft",
+      "Instancias con Fabric",
+      "Mods de Modrinth y CurseForge",
       "Actualizaciones automáticas",
-      "Sin costo"
+      "Gratis"
     ],
     "en": [
-      "Microsoft account sign-in",
-      "Fabric compatibility",
+      "Microsoft sign-in",
+      "Fabric instances",
+      "Mods from Modrinth and CurseForge",
       "Automatic updates",
-      "Free of charge"
+      "Free"
     ]
   },
   "gallery": []
