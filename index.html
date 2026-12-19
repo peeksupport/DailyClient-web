@@ -1,61 +1,99 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Daily Client — Launcher de Minecraft simple y liviano. Hecho por Daily Studios." />
-  <meta name="theme-color" content="#0b0f16" />
+  <meta name="description" content="Daily Client — Minecraft launcher by Daily Studios." />
+  <meta name="theme-color" content="#07090e" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta http-equiv="X-Content-Type-Options" content="nosniff" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'none';" />
-  <title>Daily Client — Launcher de Minecraft</title>
+  <title>Daily Client</title>
   <link rel="icon" href="assets/favicon.ico" sizes="any" />
   <link rel="icon" type="image/png" sizes="32x32" href="assets/icon-32.png" />
   <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png" />
   <link rel="apple-touch-icon" href="assets/icon-180.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/styles.css" />
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('dc_theme');
+        if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+        var l = localStorage.getItem('dc_lang');
+        if (l === 'en' || l === 'es') document.documentElement.lang = l;
+      } catch (e) {}
+    })();
+  </script>
 </head>
 <body>
   <header class="navbar" id="navbar">
-    <div class="container nav-container">
+    <div class="container nav-row">
       <a href="#home" class="logo">
-        <img src="assets/icon-64.png" alt="" class="logo-img" width="36" height="36" />
-        <span class="logo-text">Daily<span>Client</span></span>
+        <img src="assets/icon-64.png" alt="" class="logo-img" width="34" height="34" />
+        <span>Daily<span>Client</span></span>
       </a>
       <nav class="nav-links" id="nav-links">
-        <a href="#features">Features</a>
-        <a href="#gallery">Galería</a>
-        <a href="#changelog">Changelog</a>
-        <a href="#faq">FAQ</a>
-        <a href="#download" class="btn-nav">Descargar</a>
+        <a href="#features" data-i18n="nav_features">Funciones</a>
+        <a href="#gallery" data-i18n="nav_gallery">Galería</a>
+        <a href="#changelog" data-i18n="nav_changelog">Registro de cambios</a>
+        <a href="#faq" data-i18n="nav_faq">Preguntas</a>
+        <a href="#download" class="btn-nav" data-i18n="nav_download">Descargar</a>
       </nav>
-      <button class="menu-toggle" id="menu-toggle" aria-label="Menú" type="button">
-        <span></span><span></span><span></span>
-      </button>
+      <div class="controls">
+        <div class="ctrl" role="group" aria-label="Theme">
+          <button type="button" id="theme-dark" data-theme-set="dark">Dark</button>
+          <button type="button" id="theme-light" data-theme-set="light">Light</button>
+        </div>
+        <div class="ctrl" role="group" aria-label="Language">
+          <button type="button" id="lang-es" data-lang-set="es">ES</button>
+          <button type="button" id="lang-en" data-lang-set="en">EN</button>
+        </div>
+        <button class="menu-toggle" id="menu-toggle" aria-label="Menu" type="button">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
     </div>
   </header>
 
   <section class="hero" id="home">
-    <div class="hero-bg"></div>
-    <div class="container hero-inner">
-      <div class="hero-copy reveal">
-        <p class="eyebrow">Daily Studios</p>
-        <h1>El launcher de Minecraft<br />sin vueltas</h1>
-        <p class="lead">
-          Abrís, elegís tu instancia y jugás. Fabric, mods y cuenta premium —
-          sin relleno ni pantallas de más.
-        </p>
-        <div class="hero-cta">
-          <a href="#download" class="btn btn-primary">Descargar</a>
-          <a href="#gallery" class="btn btn-ghost">Ver capturas</a>
+    <div class="container hero-grid">
+      <div class="reveal">
+        <p class="kicker">Daily Studios</p>
+        <h1 id="hero-title">Un launcher de Minecraft<br /><em>claro y estable</em></h1>
+        <p class="lead" id="hero-desc"></p>
+        <div class="hero-actions">
+          <a href="#download" class="btn btn-primary" data-i18n="hero_cta">Descargar</a>
+          <a href="#gallery" class="btn btn-ghost" data-i18n="hero_secondary">Ver capturas</a>
         </div>
       </div>
-      <div class="hero-mark reveal delay">
-        <div class="mark-ring"></div>
-        <img src="assets/logo.png" alt="Daily Client" class="mark-logo" width="200" height="200" />
+      <div class="brand-stage reveal" aria-hidden="true">
+        <div class="app-window">
+          <div class="win-bar"><i></i><i></i><i></i><b>Daily Client</b></div>
+          <div class="win-body">
+            <aside class="win-side">
+              <div class="win-brand"><img src="assets/icon-64.png" alt="" width="24" height="24" /><span>Daily Client</span></div>
+              <div class="win-nav on">Instances</div>
+              <div class="win-nav">Mods</div>
+              <div class="win-nav">Skins</div>
+              <div class="win-nav">Settings</div>
+              <div class="win-user">Microsoft</div>
+            </aside>
+            <div class="win-main">
+              <div class="win-head"><strong>Instances</strong><span class="win-chip">1.21.1</span></div>
+              <div class="win-grid">
+                <div class="inst"><div class="inst-art g1"></div><div class="inst-info"><div><span>Survival</span><small>1.21.1</small></div><div class="inst-play"></div></div></div>
+                <div class="inst"><div class="inst-art g2"></div><div class="inst-info"><div><span>Events</span><small>1.20.1</small></div><div class="inst-play"></div></div></div>
+                <div class="inst"><div class="inst-art g3"></div><div class="inst-info"><div><span>Vanilla</span><small>1.21.4</small></div><div class="inst-play"></div></div></div>
+                <div class="inst"><div class="inst-art g4"></div><div class="inst-info"><div><span>Modded</span><small>1.20.1</small></div><div class="inst-play"></div></div></div>
+              </div>
+              <div class="win-bottom"><span>Ready</span><div class="win-progress"></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="float-chip chip-a">Microsoft</div>
       </div>
     </div>
   </section>
@@ -63,137 +101,135 @@
   <section class="section" id="features">
     <div class="container">
       <div class="section-head reveal">
-        <p class="eyebrow">Features</p>
-        <h2>Lo esencial, bien hecho</h2>
-        <p class="sub">Sin promesas vacías. Esto es lo que hace el launcher.</p>
+        <p class="kicker" data-i18n="features_label">Funciones</p>
+        <h2 data-i18n="features_title">Funciones principales</h2>
+        <p data-i18n="features_sub">Capacidades orientadas a un uso cotidiano del launcher.</p>
       </div>
-      <div class="features-grid" id="features-grid"></div>
+      <div class="features" id="features-grid"></div>
     </div>
   </section>
 
-  <section class="section section-alt" id="gallery">
+  <section class="section section-muted" id="gallery">
     <div class="container">
       <div class="section-head reveal">
-        <p class="eyebrow">Galería</p>
-        <h2>Así se ve por dentro</h2>
-        <p class="sub">Capturas reales del launcher.</p>
+        <p class="kicker" data-i18n="gallery_label">Galería</p>
+        <h2 data-i18n="gallery_title">Interfaz del launcher</h2>
+        <p data-i18n="gallery_sub">Capturas de la aplicación en uso.</p>
       </div>
-      <div class="gallery-grid" id="gallery-grid">
-        <p class="gallery-empty" id="gallery-empty">Todavía no hay capturas. Se cargan desde el panel de admin.</p>
-      </div>
+      <div class="gallery" id="gallery-grid"></div>
     </div>
   </section>
 
   <section class="section" id="performance">
     <div class="container">
       <div class="section-head reveal">
-        <p class="eyebrow">Enfoque</p>
-        <h2>Pensado para no molestar</h2>
-        <p class="sub">El launcher tiene que estar cuando lo necesitás.</p>
+        <p class="kicker" data-i18n="focus_label">Enfoque</p>
+        <h2 data-i18n="focus_title">Criterios de diseño</h2>
+        <p data-i18n="focus_sub">Decisiones técnicas orientadas a claridad y estabilidad.</p>
       </div>
-      <div class="perf-grid" id="perf-grid"></div>
+      <div class="focus-grid" id="perf-grid"></div>
     </div>
   </section>
 
-  <section class="section section-alt" id="changelog">
+  <section class="section section-muted" id="changelog">
     <div class="container narrow">
       <div class="section-head reveal">
-        <p class="eyebrow">Changelog</p>
-        <h2>Qué cambió</h2>
+        <p class="kicker" data-i18n="changelog_label">Registro de cambios</p>
+        <h2 data-i18n="changelog_title">Historial de versiones</h2>
       </div>
-      <div class="changelog-list" id="changelog-list"></div>
+      <div class="timeline" id="changelog-list"></div>
     </div>
   </section>
 
   <section class="section" id="partners">
     <div class="container">
       <div class="section-head reveal">
-        <p class="eyebrow">Partners</p>
-        <h2>Con quién laburamos</h2>
+        <p class="kicker" data-i18n="partners_label">Colaboraciones</p>
+        <h2 data-i18n="partners_title">Colaboradores</h2>
       </div>
-      <div class="partners-grid" id="partners-grid"></div>
-      <div class="partners-cta reveal">
-        <p>¿Server o comunidad? Escribinos.</p>
-        <a href="mailto:partners@dailystudios.dev" class="btn btn-ghost" id="partners-email">Contactar</a>
+      <div class="partners" id="partners-grid"></div>
+      <div class="partners-note reveal">
+        <p data-i18n="partners_cta">Si administra un servidor o comunidad y desea colaborar, puede escribirnos.</p>
+        <a href="mailto:partners@dailystudios.dev" class="btn btn-ghost" id="partners-email" data-i18n="partners_btn">Contacto</a>
       </div>
     </div>
   </section>
 
-  <section class="section section-alt" id="faq">
+  <section class="section section-muted" id="faq">
     <div class="container narrow">
       <div class="section-head reveal">
-        <p class="eyebrow">FAQ</p>
-        <h2>Preguntas frecuentes</h2>
+        <p class="kicker" data-i18n="faq_label">Preguntas frecuentes</p>
+        <h2 data-i18n="faq_title">Consultas habituales</h2>
       </div>
-      <div class="faq-list" id="faq-list"></div>
+      <div class="faq" id="faq-list"></div>
     </div>
   </section>
 
   <section class="section" id="download">
     <div class="container">
-      <div class="download-panel reveal">
-        <div class="download-copy">
-          <p class="eyebrow">Descarga</p>
-          <h2>Probá Daily Client</h2>
-          <p id="download-platform-text">Build estable para Windows. Mac y Linux más adelante.</p>
-          <ul class="check-list" id="download-list"></ul>
+      <div class="download-box reveal">
+        <div>
+          <p class="kicker" data-i18n="download_label">Descarga</p>
+          <h2 data-i18n="download_title">Obtener Daily Client</h2>
+          <p id="download-platform-text"></p>
+          <ul class="checks" id="download-list"></ul>
         </div>
         <div class="download-side">
-          <img src="assets/icon-192.png" alt="" class="download-icon" width="80" height="80" />
+          <img src="assets/icon-192.png" alt="" class="download-icon" width="76" height="76" />
           <a href="#" class="btn btn-primary btn-lg" id="download-btn" rel="noopener">
-            <span id="download-btn-text">Descargar para Windows</span>
+            <span id="download-btn-text">Descargar</span>
           </a>
-          <p class="meta" id="download-meta">Versión 1.0.0 · ~45 MB</p>
-          <p class="meta faint">Al descargar aceptás los <a href="terms.html">términos</a>.</p>
+          <p class="meta" id="download-meta"></p>
+          <p class="meta small"><span data-i18n="download_terms">Al descargar, acepta los</span> <a href="terms.html" data-i18n="terms_link">términos de uso</a>.</p>
         </div>
       </div>
     </div>
   </section>
 
   <footer class="footer">
-    <div class="container footer-row">
+    <div class="container footer-grid">
       <div class="footer-brand">
         <a href="#home" class="logo">
-          <img src="assets/icon-64.png" alt="" class="logo-img" width="36" height="36" />
-          <span class="logo-text">Daily<span>Client</span></span>
+          <img src="assets/icon-64.png" alt="" class="logo-img" width="34" height="34" />
+          <span>Daily<span>Client</span></span>
         </a>
-        <p>Hecho por <strong id="footer-studio">Daily Studios</strong></p>
+        <p>Daily Studios</p>
       </div>
       <div class="footer-cols">
         <div>
-          <h5>Producto</h5>
-          <a href="#features">Features</a>
-          <a href="#gallery">Galería</a>
-          <a href="#download">Descargar</a>
+          <h5 data-i18n="footer_product">Producto</h5>
+          <a href="#features" data-i18n="nav_features">Funciones</a>
+          <a href="#gallery" data-i18n="nav_gallery">Galería</a>
+          <a href="#download" data-i18n="nav_download">Descargar</a>
         </div>
         <div>
-          <h5>Info</h5>
-          <a href="#changelog">Changelog</a>
-          <a href="#faq">FAQ</a>
-          <a href="#partners">Partners</a>
+          <h5 data-i18n="footer_info">Información</h5>
+          <a href="#changelog" data-i18n="nav_changelog">Registro de cambios</a>
+          <a href="#faq" data-i18n="nav_faq">Preguntas</a>
+          <a href="#partners" data-i18n="partners_title">Colaboradores</a>
         </div>
         <div>
-          <h5>Legal</h5>
-          <a href="terms.html">Términos</a>
-          <a href="terms.html#privacidad">Privacidad</a>
-          <a href="mailto:partners@dailystudios.dev" id="footer-contact">Contacto</a>
+          <h5 data-i18n="footer_legal">Legal</h5>
+          <a href="terms.html" data-i18n="footer_terms">Términos</a>
+          <a href="terms.html#privacidad" data-i18n="footer_privacy">Privacidad</a>
+          <a href="mailto:partners@dailystudios.dev" id="footer-contact" data-i18n="footer_contact">Contacto</a>
         </div>
       </div>
     </div>
     <div class="footer-bar">
       <div class="container">
-        <p>© 2025–2026 Daily Studios. No afiliado a Mojang ni Microsoft.</p>
+        <p data-i18n="footer_copy">© 2025–2026 Daily Studios. No afiliado a Mojang ni a Microsoft.</p>
       </div>
     </div>
   </footer>
 
-  <!-- Lightbox -->
   <div class="lightbox" id="lightbox" hidden>
-    <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Cerrar">×</button>
+    <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close">×</button>
     <img src="" alt="" id="lightbox-img" />
     <p id="lightbox-caption"></p>
   </div>
 
+  <script src="js/i18n.js"></script>
   <script src="js/content-loader.js"></script>
   <script src="js/main.js"></script>
 </body>
