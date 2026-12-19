@@ -1,7 +1,4 @@
-/* Daily Client — Content loader (public site)
-   Loads data/content.json and renders dynamic sections.
-   Escapes HTML to reduce XSS risk when rendering JSON content.
-*/
+/* Daily Client — content loader */
 
 (function () {
   'use strict';
@@ -38,26 +35,9 @@
 
   function renderHero(site) {
     const badge = document.getElementById('hero-badge');
-    const title = document.getElementById('hero-title');
     const desc = document.getElementById('hero-desc');
-    const stats = document.getElementById('hero-stats');
-
-    if (badge) badge.textContent = 'Hecho por ' + (site.studio || 'Daily Studios');
-    if (title && site.tagline) {
-      const parts = site.tagline.split('Minecraft');
-      if (parts.length === 2) {
-        title.innerHTML = escapeHtml(parts[0]) + '<span>Minecraft' + escapeHtml(parts[1]) + '</span>';
-      } else {
-        title.textContent = site.tagline;
-      }
-    }
+    if (badge) badge.textContent = site.studio || 'Daily Studios';
     if (desc && site.description) desc.textContent = site.description;
-
-    if (stats && Array.isArray(site.stats)) {
-      stats.innerHTML = site.stats.map(s =>
-        '<div class="stat"><strong>' + escapeHtml(s.value) + '</strong><span>' + escapeHtml(s.label) + '</span></div>'
-      ).join('');
-    }
   }
 
   function renderFeatures(features) {
@@ -127,9 +107,7 @@
     }).join('');
 
     const emailLink = document.getElementById('partners-email');
-    if (emailLink && email) {
-      emailLink.href = 'mailto:' + email;
-    }
+    if (emailLink && email) emailLink.href = 'mailto:' + email;
   }
 
   function renderFaq(items) {
@@ -180,14 +158,10 @@
       btn.href = '#';
     }
 
-    if (btnText) {
-      btnText.textContent = 'Descargar para ' + (site.downloadPlatform || 'Windows');
-    }
-    if (meta) {
-      meta.textContent = 'Versión ' + (site.version || '1.0.0') + ' · ' + (site.downloadSize || '');
-    }
+    if (btnText) btnText.textContent = 'Descargar para ' + (site.downloadPlatform || 'Windows');
+    if (meta) meta.textContent = 'Versión ' + (site.version || '1.0.0') + ' · ' + (site.downloadSize || '');
     if (platformText) {
-      platformText.textContent = 'Disponible para ' + (site.downloadPlatform || 'Windows') + '. Versiones para macOS y Linux en camino.';
+      platformText.textContent = 'Build estable para ' + (site.downloadPlatform || 'Windows') + '. Mac y Linux más adelante.';
     }
 
     const studio = document.getElementById('footer-studio');
@@ -203,26 +177,33 @@
     if (contact && site.emailPartners) contact.href = 'mailto:' + site.emailPartners;
   }
 
-  function observeCards() {
+  function observeReveal() {
     const observer = new IntersectionObserver(
       (entries) => {
-        entries.forEach((entry, i) => {
+        entries.forEach((entry) => {
           if (entry.isIntersecting) {
-            setTimeout(() => entry.target.classList.add('visible'), (i % 6) * 50);
+            entry.target.classList.add('visible');
             observer.unobserve(entry.target);
           }
         });
       },
-      { threshold: 0.12, rootMargin: '0px 0px -30px 0px' }
+      { threshold: 0.12, rootMargin: '0px 0px -24px 0px' }
     );
-    document.querySelectorAll('.feature-card, .perf-card, .partner-card, .changelog-item, .faq-item').forEach(el => {
+
+    document.querySelectorAll('.reveal, .feature-card, .perf-card, .partner-card, .changelog-item, .faq-item').forEach((el, i) => {
+      if (el.classList.contains('feature-card') || el.classList.contains('perf-card') || el.classList.contains('partner-card') || el.classList.contains('changelog-item') || el.classList.contains('faq-item')) {
+        el.style.transitionDelay = ((i % 6) * 0.05) + 's';
+      }
       observer.observe(el);
     });
   }
 
   async function init() {
     const data = await loadContent();
-    if (!data) return;
+    if (!data) {
+      observeReveal();
+      return;
+    }
 
     renderHero(data.site || {});
     renderFeatures(data.features || []);
@@ -231,7 +212,7 @@
     renderPartners(data.partners || [], (data.site || {}).emailPartners);
     renderFaq(data.faq || []);
     renderDownload(data.site || {}, data.downloadChecklist || []);
-    observeCards();
+    observeReveal();
   }
 
   if (document.readyState === 'loading') {

@@ -3,13 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Daily Client — El launcher moderno, rápido y profesional para Minecraft. Hecho por Daily Studios." />
+  <meta name="description" content="Daily Client — Launcher de Minecraft simple y liviano. Hecho por Daily Studios." />
   <meta name="theme-color" content="#0a0e17" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta http-equiv="X-Content-Type-Options" content="nosniff" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'none';" />
   <title>Daily Client — Launcher de Minecraft</title>
-  <link rel="icon" type="image/png" href="assets/logo-white.png" />
+  <!-- Favicon: icono con fondo azul gradiente -->
+  <link rel="icon" type="image/png" href="assets/logo-blue.png" />
+  <link rel="apple-touch-icon" href="assets/logo-blue.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -19,7 +21,7 @@
   <header class="navbar" id="navbar">
     <div class="container nav-container">
       <a href="#home" class="logo">
-        <img src="assets/logo-white.png" alt="Daily Client" class="logo-img" width="32" height="32" />
+        <img src="assets/logo-blue.png" alt="Daily Client" class="logo-img" width="40" height="40" />
         <span class="logo-text">Daily<span>Client</span></span>
       </a>
       <nav class="nav-links" id="nav-links">
@@ -39,49 +41,24 @@
   <section class="hero" id="home">
     <div class="hero-bg"></div>
     <div class="container hero-content">
-      <div class="hero-text">
-        <div class="badge" id="hero-badge">Hecho por Daily Studios</div>
-        <h1 id="hero-title">El launcher que<br /><span>Minecraft merecía</span></h1>
+      <div class="hero-text reveal">
+        <div class="badge" id="hero-badge">Daily Studios</div>
+        <h1 id="hero-title">Un launcher simple<br />para jugar <span>Minecraft</span></h1>
         <p class="hero-desc" id="hero-desc">
-          Rápido, limpio y pensado para jugadores que quieren rendimiento real
-          sin complicaciones. Soporte nativo para Fabric, mods y cuentas premium.
+          Liviano, sin relleno y con login premium. Abrís, elegís tu instancia y listo.
         </p>
         <div class="hero-actions">
           <a href="#download" class="btn btn-primary">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-            Descargar ahora
+            Descargar
           </a>
           <a href="#features" class="btn btn-secondary">Ver features</a>
         </div>
-        <div class="hero-stats" id="hero-stats"></div>
       </div>
-      <div class="hero-visual">
-        <div class="launcher-preview">
-          <div class="preview-header">
-            <div class="preview-dots"><span></span><span></span><span></span></div>
-            <span class="preview-title">Daily Client</span>
-          </div>
-          <div class="preview-body">
-            <div class="preview-sidebar">
-              <div class="sidebar-item active">Inicio</div>
-              <div class="sidebar-item">Instancias</div>
-              <div class="sidebar-item">Mods</div>
-              <div class="sidebar-item">Ajustes</div>
-            </div>
-            <div class="preview-main">
-              <div class="version-card">
-                <div class="version-tag">Fabric</div>
-                <h3>26.2 Fabric</h3>
-                <p>Chaos Cubed</p>
-                <button class="btn-launch" type="button">Launch</button>
-              </div>
-              <div class="version-grid">
-                <div class="mini-card">26.1.2</div>
-                <div class="mini-card">1.21.11</div>
-                <div class="mini-card">1.20.4</div>
-              </div>
-            </div>
-          </div>
+
+      <div class="hero-visual reveal delay-1">
+        <div class="hero-logo-wrap">
+          <img src="assets/logo-blue.png" alt="Daily Client" class="hero-logo" width="220" height="220" />
         </div>
       </div>
     </div>
@@ -89,10 +66,10 @@
 
   <section class="section features" id="features">
     <div class="container">
-      <div class="section-header">
+      <div class="section-header reveal">
         <span class="section-label">Features</span>
-        <h2>Todo lo que necesitás.<br />Nada de lo que no.</h2>
-        <p>Diseñado desde cero para ser rápido, estable y fácil de usar.</p>
+        <h2>Lo que importa,<br />sin inventar de más</h2>
+        <p>Cosas concretas que el launcher hace bien.</p>
       </div>
       <div class="features-grid" id="features-grid"></div>
     </div>
@@ -100,10 +77,10 @@
 
   <section class="section performance" id="performance">
     <div class="container">
-      <div class="section-header">
+      <div class="section-header reveal">
         <span class="section-label">Performance</span>
-        <h2>Optimizado hasta el último frame</h2>
-        <p>Daily Client no es solo bonito. Está construido para rendir.</p>
+        <h2>Pensado para no molestar</h2>
+        <p>El launcher tiene que estar cuando lo necesitás y desaparecer cuando no.</p>
       </div>
       <div class="perf-grid" id="perf-grid"></div>
     </div>
@@ -111,10 +88,10 @@
 
   <section class="section changelog" id="changelog">
     <div class="container">
-      <div class="section-header">
+      <div class="section-header reveal">
         <span class="section-label">Changelog</span>
-        <h2>Historial de versiones</h2>
-        <p>Todo lo que fue mejorando con cada release.</p>
+        <h2>Qué cambió</h2>
+        <p>Historial de versiones, sin relleno.</p>
       </div>
       <div class="changelog-list" id="changelog-list"></div>
     </div>
@@ -122,25 +99,25 @@
 
   <section class="section partners" id="partners">
     <div class="container">
-      <div class="section-header">
+      <div class="section-header reveal">
         <span class="section-label">Partners</span>
-        <h2>Nuestros partners</h2>
-        <p>Colaboramos con proyectos y creadores que comparten nuestra visión.</p>
+        <h2>Partners</h2>
+        <p>Proyectos y gente con la que laburamos.</p>
       </div>
       <div class="partners-grid" id="partners-grid"></div>
-      <div class="partners-cta">
-        <p>Si tenés un servidor, comunidad o proyecto y querés colaborar con Daily Client, escribinos.</p>
-        <a href="mailto:partners@dailystudios.dev" class="btn btn-secondary" id="partners-email">Contactar partners</a>
+      <div class="partners-cta reveal">
+        <p>Si tenés un server o comunidad y querés sumarte, escribinos.</p>
+        <a href="mailto:partners@dailystudios.dev" class="btn btn-secondary" id="partners-email">Contactar</a>
       </div>
     </div>
   </section>
 
   <section class="section faq" id="faq">
     <div class="container">
-      <div class="section-header">
+      <div class="section-header reveal">
         <span class="section-label">FAQ</span>
         <h2>Preguntas frecuentes</h2>
-        <p>Respuestas rápidas a lo que más nos preguntan.</p>
+        <p>Lo que más nos preguntan.</p>
       </div>
       <div class="faq-list" id="faq-list"></div>
     </div>
@@ -148,20 +125,23 @@
 
   <section class="section download" id="download">
     <div class="container">
-      <div class="download-card">
+      <div class="download-card reveal">
         <div class="download-info">
           <span class="section-label">Descarga</span>
-          <h2>Empezá a jugar mejor</h2>
-          <p id="download-platform-text">Disponible para Windows. Versiones para macOS y Linux en camino.</p>
+          <h2>Probá Daily Client</h2>
+          <p id="download-platform-text">Build estable para Windows. Mac y Linux más adelante.</p>
           <ul class="download-list" id="download-list"></ul>
         </div>
         <div class="download-actions">
+          <div class="download-logo">
+            <img src="assets/logo-blue.png" alt="" width="72" height="72" />
+          </div>
           <a href="#" class="btn btn-primary btn-lg" id="download-btn" rel="noopener">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
             <span id="download-btn-text">Descargar para Windows</span>
           </a>
           <p class="download-note" id="download-meta">Versión 1.0.0 · ~45 MB</p>
-          <p class="download-note secondary">Al descargar aceptás nuestros <a href="terms.html">términos de uso</a>.</p>
+          <p class="download-note secondary">Al descargar aceptás los <a href="terms.html">términos de uso</a>.</p>
         </div>
       </div>
     </div>
@@ -171,10 +151,10 @@
     <div class="container footer-content">
       <div class="footer-brand">
         <a href="#home" class="logo">
-          <img src="assets/logo-white.png" alt="Daily Client" class="logo-img" width="32" height="32" />
+          <img src="assets/logo-blue.png" alt="Daily Client" class="logo-img" width="40" height="40" />
           <span class="logo-text">Daily<span>Client</span></span>
         </a>
-        <p>Hecho con ❤️ por <strong id="footer-studio">Daily Studios</strong></p>
+        <p>Hecho por <strong id="footer-studio">Daily Studios</strong></p>
       </div>
       <div class="footer-links">
         <div class="footer-col">
