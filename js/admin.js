@@ -103,7 +103,7 @@
       showToast('No se pudo cargar content.json', 'error');
       return {
         site: {}, features: [], performance: [], partners: [],
-        changelog: [], faq: [], downloadChecklist: []
+        changelog: [], faq: [], downloadChecklist: [], gallery: []
       };
     }
   }
@@ -305,6 +305,36 @@
     else if (id === 'tab-changelog') collectChangelog();
     else if (id === 'tab-faq') collectFaq();
     else if (id === 'tab-features') collectFeatures();
+    else if (id === 'tab-gallery') collectGallery();
+  }
+
+
+  function renderGallery() {
+    const el = document.getElementById('gallery-editor');
+    if (!el) return;
+    if (!content.gallery) content.gallery = [];
+    const list = content.gallery;
+    el.innerHTML = list.map((g, i) =>
+      '<div class="editor-card">' +
+        '<div class="editor-card-header"><span>Captura ' + (i + 1) + '</span>' +
+        '<button type="button" class="btn-danger" data-remove-gallery="' + i + '">Eliminar</button></div>' +
+        (g.src ? '<img class="gallery-thumb" src="' + escapeAttr(g.src) + '" alt="" />' : '') +
+        '<div class="form-grid">' +
+          field('URL o ruta (assets/screenshots/...)', 'g-src-' + i, g.src || '', 'text') +
+          field('Caption', 'g-cap-' + i, g.caption || '') +
+          field('Alt', 'g-alt-' + i, g.alt || '') +
+        '</div></div>'
+    ).join('');
+  }
+
+  function collectGallery() {
+    const list = content.gallery || [];
+    content.gallery = list.map((_, i) => ({
+      id: 'g' + i,
+      src: (document.getElementById('g-src-' + i) || {}).value || '',
+      caption: (document.getElementById('g-cap-' + i) || {}).value || '',
+      alt: (document.getElementById('g-alt-' + i) || {}).value || ''
+    })).filter(g => g.src);
   }
 
   function renderActiveTab() {
@@ -316,6 +346,7 @@
     else if (tab === 'changelog') renderChangelog();
     else if (tab === 'faq') renderFaq();
     else if (tab === 'features') renderFeatures();
+    else if (tab === 'gallery') renderGallery();
   }
 
   // ---------- EVENTS ----------
@@ -354,6 +385,11 @@
         collectFeatures();
         content.downloadChecklist.splice(+t.getAttribute('data-remove-check'), 1);
         renderFeatures();
+      }
+      if (t.hasAttribute('data-remove-gallery')) {
+        collectGallery();
+        content.gallery.splice(+t.getAttribute('data-remove-gallery'), 1);
+        renderGallery();
       }
     });
 
@@ -395,6 +431,50 @@
       content.downloadChecklist.push('');
       renderFeatures();
     });
+
+    const addUrl = document.getElementById('add-gallery-url');
+    if (addUrl) {
+      addUrl.addEventListener('click', () => {
+        collectGallery();
+        if (!content.gallery) content.gallery = [];
+        content.gallery.push({ id: 'g' + Date.now(), src: '', caption: '', alt: '' });
+        renderGallery();
+      });
+    }
+    const upload = document.getElementById('gallery-upload');
+    if (upload) {
+      upload.addEventListener('change', async () => {
+        const files = Array.from(upload.files || []);
+        if (!files.length) return;
+        collectGallery();
+        if (!content.gallery) content.gallery = [];
+        for (const file of files) {
+          if (file.size > 1.5 * 1024 * 1024) {
+            showToast(file.name + ' es muy pesada (>1.5MB). Comprimila o usá ruta relativa.', 'error');
+            continue;
+          }
+          const dataUrl = await readFileAsDataURL(file);
+          content.gallery.push({
+            id: 'g' + Date.now() + Math.random().toString(16).slice(2),
+            src: dataUrl,
+            caption: file.name.replace(/\.[^.]+$/, ''),
+            alt: file.name
+          });
+        }
+        renderGallery();
+        upload.value = '';
+        showToast('Imagen(es) agregada(s)', 'success');
+      });
+    }
+  }
+
+  function readFileAsDataURL(file) {
+    return new Promise((resolve, reject) => {
+      const r = new FileReader();
+      r.onload = () => resolve(r.result);
+      r.onerror = reject;
+      r.readAsDataURL(file);
+    });
   }
 
   function setupTabs() {
@@ -404,6 +484,7 @@
       changelog: 'Changelog',
       faq: 'FAQ',
       features: 'Features',
+      gallery: 'Galería',
       security: 'Seguridad'
     };
     document.querySelectorAll('.nav-item').forEach(btn => {
@@ -444,6 +525,7 @@
         if (!content.faq) content.faq = [];
         if (!content.features) content.features = [];
         if (!content.downloadChecklist) content.downloadChecklist = [];
+        if (!content.gallery) content.gallery = [];
         renderActiveTab();
         showToast('JSON importado correctamente', 'success');
       } catch {

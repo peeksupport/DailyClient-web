@@ -1,5 +1,3 @@
-/* Daily Client — content loader */
-
 (function () {
   'use strict';
 
@@ -25,34 +23,24 @@
   async function loadContent() {
     try {
       const res = await fetch('data/content.json', { cache: 'no-store' });
-      if (!res.ok) throw new Error('Failed to load content');
+      if (!res.ok) throw new Error('fail');
       return await res.json();
-    } catch (err) {
-      console.error('[Daily Client] content load error:', err);
+    } catch (e) {
+      console.error(e);
       return null;
     }
-  }
-
-  function renderHero(site) {
-    const badge = document.getElementById('hero-badge');
-    const desc = document.getElementById('hero-desc');
-    if (badge) badge.textContent = site.studio || 'Daily Studios';
-    if (desc && site.description) desc.textContent = site.description;
   }
 
   function renderFeatures(features) {
     const grid = document.getElementById('features-grid');
     if (!grid || !Array.isArray(features)) return;
-    grid.innerHTML = features.map(f => {
-      const icon = ICONS[f.icon] || ICONS.zap;
-      return (
-        '<div class="feature-card">' +
-          '<div class="feature-icon">' + icon + '</div>' +
-          '<h3>' + escapeHtml(f.title) + '</h3>' +
-          '<p>' + escapeHtml(f.description) + '</p>' +
-        '</div>'
-      );
-    }).join('');
+    grid.innerHTML = features.map(f =>
+      '<div class="feature-card">' +
+        '<div class="feature-icon">' + (ICONS[f.icon] || ICONS.zap) + '</div>' +
+        '<h3>' + escapeHtml(f.title) + '</h3>' +
+        '<p>' + escapeHtml(f.description) + '</p>' +
+      '</div>'
+    ).join('');
   }
 
   function renderPerformance(items) {
@@ -67,6 +55,59 @@
     ).join('');
   }
 
+  function renderGallery(items) {
+    const grid = document.getElementById('gallery-grid');
+    const empty = document.getElementById('gallery-empty');
+    if (!grid) return;
+
+    const valid = (items || []).filter(g => g && g.src);
+    if (!valid.length) {
+      grid.innerHTML = '<p class="gallery-empty" id="gallery-empty">Todavía no hay capturas. Subilas desde el panel de admin.</p>';
+      return;
+    }
+
+    grid.innerHTML = valid.map((g, i) =>
+      '<figure class="gallery-item" data-i="' + i + '" role="button" tabindex="0">' +
+        '<img src="' + escapeHtml(g.src) + '" alt="' + escapeHtml(g.alt || g.caption || 'Captura') + '" loading="lazy" />' +
+        (g.caption ? '<figcaption>' + escapeHtml(g.caption) + '</figcaption>' : '') +
+      '</figure>'
+    ).join('');
+
+    const lb = document.getElementById('lightbox');
+    const lbImg = document.getElementById('lightbox-img');
+    const lbCap = document.getElementById('lightbox-caption');
+    const close = document.getElementById('lightbox-close');
+
+    function open(i) {
+      const g = valid[i];
+      if (!g || !lb) return;
+      lbImg.src = g.src;
+      lbImg.alt = g.alt || g.caption || '';
+      lbCap.textContent = g.caption || '';
+      lb.hidden = false;
+      document.body.style.overflow = 'hidden';
+    }
+    function hide() {
+      if (!lb) return;
+      lb.hidden = true;
+      lbImg.src = '';
+      document.body.style.overflow = '';
+    }
+
+    grid.querySelectorAll('.gallery-item').forEach(el => {
+      el.addEventListener('click', () => open(+el.getAttribute('data-i')));
+      el.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          open(+el.getAttribute('data-i'));
+        }
+      });
+    });
+    if (close) close.addEventListener('click', hide);
+    if (lb) lb.addEventListener('click', (e) => { if (e.target === lb) hide(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') hide(); });
+  }
+
   function renderChangelog(entries) {
     const list = document.getElementById('changelog-list');
     if (!list || !Array.isArray(entries)) return;
@@ -74,9 +115,7 @@
       const tags = (e.tags || []).map(t =>
         '<span class="tag tag-' + escapeHtml(t) + '">' + escapeHtml(t) + '</span>'
       ).join('');
-      const changes = (e.changes || []).map(c =>
-        '<li>' + escapeHtml(c) + '</li>'
-      ).join('');
+      const changes = (e.changes || []).map(c => '<li>' + escapeHtml(c) + '</li>').join('');
       return (
         '<article class="changelog-item">' +
           '<div class="changelog-header">' +
@@ -99,13 +138,12 @@
       const tag = p.url && p.url !== '#' ? 'a' : 'div';
       return (
         '<' + tag + ' class="partner-card"' + href + '>' +
-          '<div class="partner-logo placeholder">' + escapeHtml(p.logoText || '?') + '</div>' +
+          '<div class="partner-logo">' + escapeHtml(p.logoText || '?') + '</div>' +
           '<h4>' + escapeHtml(p.name) + '</h4>' +
           '<p>' + escapeHtml(p.description) + '</p>' +
         '</' + tag + '>'
       );
     }).join('');
-
     const emailLink = document.getElementById('partners-email');
     if (emailLink && email) emailLink.href = 'mailto:' + email;
   }
@@ -114,7 +152,7 @@
     const list = document.getElementById('faq-list');
     if (!list || !Array.isArray(items)) return;
     list.innerHTML = items.map((item, i) =>
-      '<div class="faq-item" data-index="' + i + '">' +
+      '<div class="faq-item">' +
         '<button type="button" class="faq-question" aria-expanded="false">' +
           '<span>' + escapeHtml(item.question) + '</span>' +
           '<svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>' +
@@ -144,7 +182,6 @@
     if (list && Array.isArray(checklist)) {
       list.innerHTML = checklist.map(c => '<li>' + escapeHtml(c) + '</li>').join('');
     }
-
     const btn = document.getElementById('download-btn');
     const btnText = document.getElementById('download-btn-text');
     const meta = document.getElementById('download-meta');
@@ -157,67 +194,47 @@
       btn.setAttribute('data-pending', '1');
       btn.href = '#';
     }
-
     if (btnText) btnText.textContent = 'Descargar para ' + (site.downloadPlatform || 'Windows');
     if (meta) meta.textContent = 'Versión ' + (site.version || '1.0.0') + ' · ' + (site.downloadSize || '');
     if (platformText) {
       platformText.textContent = 'Build estable para ' + (site.downloadPlatform || 'Windows') + '. Mac y Linux más adelante.';
     }
-
     const studio = document.getElementById('footer-studio');
     if (studio && site.studio) studio.textContent = site.studio;
-
-    const discord = document.getElementById('footer-discord');
-    if (discord && site.discord && site.discord !== '#') discord.href = site.discord;
-
-    const twitter = document.getElementById('footer-twitter');
-    if (twitter && site.twitter && site.twitter !== '#') twitter.href = site.twitter;
-
     const contact = document.getElementById('footer-contact');
     if (contact && site.emailPartners) contact.href = 'mailto:' + site.emailPartners;
   }
 
-  function observeReveal() {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('visible');
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.12, rootMargin: '0px 0px -24px 0px' }
-    );
+  function observe() {
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          obs.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -20px 0px' });
 
-    document.querySelectorAll('.reveal, .feature-card, .perf-card, .partner-card, .changelog-item, .faq-item').forEach((el, i) => {
-      if (el.classList.contains('feature-card') || el.classList.contains('perf-card') || el.classList.contains('partner-card') || el.classList.contains('changelog-item') || el.classList.contains('faq-item')) {
-        el.style.transitionDelay = ((i % 6) * 0.05) + 's';
-      }
-      observer.observe(el);
+    document.querySelectorAll('.reveal, .feature-card, .perf-card, .partner-card, .changelog-item, .faq-item, .gallery-item').forEach((el, i) => {
+      el.style.transitionDelay = ((i % 6) * 0.04) + 's';
+      obs.observe(el);
     });
   }
 
   async function init() {
     const data = await loadContent();
-    if (!data) {
-      observeReveal();
-      return;
+    if (data) {
+      renderFeatures(data.features || []);
+      renderPerformance(data.performance || []);
+      renderGallery(data.gallery || []);
+      renderChangelog(data.changelog || []);
+      renderPartners(data.partners || [], (data.site || {}).emailPartners);
+      renderFaq(data.faq || []);
+      renderDownload(data.site || {}, data.downloadChecklist || []);
     }
-
-    renderHero(data.site || {});
-    renderFeatures(data.features || []);
-    renderPerformance(data.performance || []);
-    renderChangelog(data.changelog || []);
-    renderPartners(data.partners || [], (data.site || {}).emailPartners);
-    renderFaq(data.faq || []);
-    renderDownload(data.site || {}, data.downloadChecklist || []);
-    observeReveal();
+    observe();
   }
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', init);
-  } else {
-    init();
-  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
 })();

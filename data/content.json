@@ -76,7 +76,9 @@
       "version": "1.0.0",
       "date": "2026-12-18",
       "title": "Primera versión pública",
-      "tags": ["major"],
+      "tags": [
+        "major"
+      ],
       "changes": [
         "Lanzamiento de Daily Client",
         "Soporte Fabric (incl. 26.2)",
@@ -117,5 +119,13 @@
     "Fabric listo para usar",
     "Actualizaciones automáticas",
     "Gratis"
+  ],
+  "gallery": [
+    {
+      "id": "placeholder-1",
+      "src": "",
+      "caption": "Pantalla principal del launcher",
+      "alt": "Daily Client — pantalla principal"
+    }
   ]
 }

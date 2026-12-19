@@ -41,6 +41,7 @@
       <nav class="sidebar-nav">
         <button type="button" class="nav-item active" data-tab="site">Sitio</button>
         <button type="button" class="nav-item" data-tab="partners">Partners</button>
+        <button type="button" class="nav-item" data-tab="gallery">Galería</button>
         <button type="button" class="nav-item" data-tab="changelog">Changelog</button>
         <button type="button" class="nav-item" data-tab="faq">FAQ</button>
         <button type="button" class="nav-item" data-tab="features">Features</button>
@@ -121,6 +122,21 @@
       <section class="tab-panel" id="tab-partners">
         <div id="partners-editor" class="list-editor"></div>
         <button type="button" class="btn btn-ghost" id="add-partner">+ Agregar partner</button>
+      </section>
+
+
+      <!-- TAB: GALLERY -->
+      <section class="tab-panel" id="tab-gallery">
+        <p class="muted">Subí capturas del launcher. Se guardan en el JSON (base64) o podés pegar una URL / ruta relativa tipo <code>assets/screenshots/1.png</code>.</p>
+        <div id="gallery-editor" class="list-editor"></div>
+        <div class="gallery-actions">
+          <button type="button" class="btn btn-ghost" id="add-gallery-url">+ Agregar por URL / ruta</button>
+          <label class="btn btn-primary upload-label">
+            + Subir imagen
+            <input type="file" id="gallery-upload" accept="image/png,image/jpeg,image/webp,image/gif" multiple hidden />
+          </label>
+        </div>
+        <p class="muted" style="margin-top:12px">Tip: si el JSON se hace muy pesado, subí las imágenes a <code>assets/screenshots/</code> en el repo y usá la ruta relativa.</p>
       </section>
 
       <!-- TAB: CHANGELOG -->
